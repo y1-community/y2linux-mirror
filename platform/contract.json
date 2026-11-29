@@ -547,6 +547,16 @@
     "required": false,
     "nargs": null,
     "help": "owner-supplied local signed package directory"
+   },
+   {
+    "name": "--sequence",
+    "positional": false,
+    "type": "int",
+    "choices": null,
+    "default": null,
+    "required": false,
+    "nargs": null,
+    "help": "stage only: download only the release with this sequence (the approved one)"
    }
   ],
   "time-bootstrap": [],
@@ -12368,7 +12378,7 @@
      "state": "journal: Idle | Queued | Installing | PendingHealth | RollbackPending | RollingBack | RolledBack | RescueRequired | Acknowledged | Failed (core.c:1476 state()); synthesized Idle/Unavailable (failure data_state_unavailable) when no journal; {'schema':1,'state':'Failed','failure':'journal_unreadable'} when schema not 1/2. TERMINAL = Idle, Acknowledged, RolledBack, Failed. Reborn (client.rs:745-800): Queued->ReadyToInstall, PendingHealth->Installing, RollbackPending->Restoring, Failed (unless failure contains 'cancelled' or download.state in Checking|Checked|Staging) -> Failed",
      "failure": "journal text, e.g. 'owner cancelled before installation'",
      "rollback_allowed": "bool; Reborn can_rollback with state Acknowledged|PendingHealth",
-     "download": "download.json: {schema:1,state:'Checking'|'Staging',id} | {state:'Checked', release_version, sequence, download_bytes, notes, reborn_version} | {state:'Checked', up_to_date:true, release_version, published?:false} | {state:'Verified', bytes, release_version, notes, backup_budget, reserve_bytes, cleaned_bytes} | {state:'Failed', failure, needed_bytes?} | previous Checked + last_check_failure; Staging/Checking without a live .stage.lock holder -> {schema:1,state:'Failed',failure:'download_interrupted'}. Reborn reads download.state, release_version (vs installed), failure, download_bytes, needed_bytes (MB = ceil/1e6)",
+     "download": "download.json: {schema:1,state:'Checking'|'Staging',id} | {state:'Checked', release_version, sequence, download_bytes, notes, reborn_version, tag?, manifest_sha256?} (tag and manifest_sha256: the release the shipped channel's signed index pinned; Update Now downloads only from that tag) | {state:'Checked', up_to_date:true, release_version, published?:false} | {state:'Verified', bytes, release_version, notes, backup_budget, reserve_bytes, cleaned_bytes} | {state:'Failed', failure, needed_bytes?} | previous Checked + last_check_failure; Staging/Checking without a live .stage.lock holder -> {schema:1,state:'Failed',failure:'download_interrupted'}. Reborn reads download.state, release_version (vs installed), failure, download_bytes, needed_bytes (MB = ceil/1e6)",
      "last_check": "last-check.json {schema:1, attempt, time?, result: checked|failed, release_version?, failure?}",
      "channel": "channel name",
      "full_system": "true",
@@ -12585,6 +12595,12 @@
      "type/choices": "str",
      "default": null,
      "notes": "local directory: lstat must be a dir; files opened O_RDONLY|O_NOFOLLOW|O_NONBLOCK and must be regular (not via ctx)"
+    },
+    {
+     "name": "--sequence",
+     "type/choices": "int",
+     "default": null,
+     "notes": "the release Update Now approved (Y2Reborn #192): a verified manifest of another sequence downloads nothing, download.json gets its Checked summary, failure update_release_changed"
     }
    ],
    "exit_codes": [
@@ -12599,6 +12615,10 @@
     {
      "code": 1,
      "when": "Cancelled (ValueError 'download_cancelled') -> {'state':'Failed','failure':'download_cancelled'}"
+    },
+    {
+     "code": 1,
+     "when": "--sequence given and the verified manifest names another sequence -> {'state':'Failed','failure':'update_release_changed'}; nothing downloaded"
     },
     {
      "code": 1,
@@ -12632,7 +12652,7 @@
    "writes": [
     {
      "path": "/data/updates/download.json",
-     "how": "{schema:1,state:'Staging',id} durable; on success Verified durable; on Cancelled the Checked summary durable; on error Failed durable (+needed_bytes)",
+     "how": "{schema:1,state:'Staging',id} durable; on success Verified durable; on Cancelled or update_release_changed the Checked summary durable; on error Failed durable (+needed_bytes)",
      "shape": "see status.download"
     },
     {

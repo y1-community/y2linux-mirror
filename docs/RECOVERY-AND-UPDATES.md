@@ -64,16 +64,23 @@ The recovery that installs an update is always the one built with that update.
 
 ## What happens during an update
 
-1. **Check** (daily on Wi-Fi, or *Check for Updates*): the player downloads only the small
-   `manifest.json` and its signature from the GitHub release and checks them against the
-   built-in release key (Ed25519). A release with a lower or equal version number is refused, so
-   nobody can push an old, vulnerable version back.
+1. **Check** (daily on Wi-Fi, or *Check for Updates*): the player reads a small signed list of
+   releases (`releases.json`) that names the newest release and any release that was withdrawn,
+   then downloads only that release's `manifest.json` and its signature, from that release's own
+   folder, and checks both against the built-in release key (Ed25519). A release with a lower or
+   equal version number is refused, so nobody can push an old, vulnerable version back.
+   **Update Now** then installs exactly the version the page showed, even if a newer one came out
+   meanwhile (the next check offers that one). A release that was withdrawn after it came out is
+   never downloaded: the page offers the current one instead.
 2. **Update Now** (one step since Beta 7.1) needs the charger or at least half a battery; the
    player says so before it downloads anything. **Download**: the three payloads (system, boot
    image, recovery image), each checked against the SHA-256 the signed manifest pins, then
    decoded once to prove they are complete (**Check**). It makes room first if needed (old logs
    only; never music or settings). One screen shows the steps Download · Check · Install with
-   progress, speed and time left; Cancel stops the download and changes nothing.
+   progress, speed and time left; Cancel stops the download and changes nothing. Update Now
+   installs only the version the page showed: when a newer release came out since the last
+   check, nothing is downloaded and the page shows the new version to approve again
+   (Y2Reborn #192). The download screen and *Ready to Install* name the version.
 3. **Install**: right after the check the normal system writes the new recovery image into
    RECOVERY, reads it back, sets `boot-recovery` in MISC and restarts by itself.
 4. **In the recovery** (the screen shows *Installing Update*, step and time left):
@@ -134,5 +141,7 @@ stock is in [INSTALL](INSTALL.md#going-back-to-stock).
 
 - Contract, journal states and failure handling: [platform OTA v2](architecture/platform-ota-v2.md).
 - Writing only the recovery image to an existing install: [one-time recovery install](architecture/ota-recovery-install.md).
-- Releases are made with `tools/update/package.py` and published as GitHub releases; the player
-  reads `releases/latest/download/manifest.json`.
+- Releases are made with `tools/update/package.py` and published as GitHub releases with a signed
+  release index; the player reads `releases/latest/download/releases.json` and then the release's tag
+  (players before 9.3.44: `releases/latest/download/manifest.json`). `release.py withdraw` takes a
+  release back ([details](architecture/platform-update-v1.md#the-signed-release-index-shipped-channel)).
