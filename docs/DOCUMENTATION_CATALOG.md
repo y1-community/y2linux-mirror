@@ -13,7 +13,7 @@ document links, rather than relocating or deleting proof. See the
 [shared knowledge rules](KNOWLEDGE_BASE.md)
 and the other repository's catalog for product-wide context.
 
-Indexed pages: **369**. Explicit scope notices: **228**.
+Indexed pages: **372**. Explicit scope notices: **228**.
 
 ## Entry
 
@@ -358,6 +358,8 @@ Indexed pages: **369**. Explicit scope notices: **228**.
 | [Error reports plan](planning/ERROR-REPORTS-PLAN.md) | Opt-in error reports: content, scrubbing, triggers, Cloudflare Worker + R2 receiver |
 | [Error reports](ERROR-REPORTS.md) | User guide: save a report, send it, what is in it and what never is |
 | [Ideas that won't be built, and why](NOT-PLANNED.md) | User guide: requests declined so far with the reason and the issue, linked from the issue forms |
+| [Feature baseline until 1.0](FEATURE-BASELINE.md) | What the player does at Beta 9.3.48, what is frozen (16-bit 44.1 kHz sound path, platform, stored data), what waits until after 1.0; contributions are measured against it |
+| [Contributing](../CONTRIBUTING.md) | How to contribute: approved issue first, one change, at most 400 lines, the automatic pull request gate (`.github/workflows/pr-gate.yml`) |
 | [Y2Linux 1.0 Beta 8.40 report](validation/Y2-LINUX-1.0-BETA-8.40.md) | Beta 8.40 (Baseline 154): power off on a charger opens the charging screen (F46) |
 | [Plugins plan](planning/PLUGINS-PLAN.md) | One unified kind of plugin (WebAssembly only) for everything optional: extension points, the core after the move, security model, store, SDK, phases P0–P6 |
 | [Release notes format](RELEASE-NOTES-TEMPLATE.md) | How the GitHub release text is written for listeners, the `github-only` markers updaters leave out, and the template `release.py publish` checks |
@@ -390,6 +392,7 @@ Indexed pages: **369**. Explicit scope notices: **228**.
 | [Y2Linux 1.0 Beta 9.3.46 report](validation/Y2-LINUX-1.0-BETA-9.3.46.md) | Beta 9.3.46 (Baseline 298): Settings v2: eight places (Display & Skin, Buttons & Wheel, Battery new; Customize gone), Bluetooth › Sound Quality, a line explaining every setting, hold Select for more and Restore Default, place › page titles |
 | [Y2Linux 1.0 Beta 9.3.47 report](validation/Y2-LINUX-1.0-BETA-9.3.47.md) | Beta 9.3.47 (Baseline 299): hold menus scroll apart from the list under them in skins (Y2Reborn #237), the critical low-battery banner leaves once dismissed (#238), Cyrillic and Greek in skin fonts and bold in Reborn's own fonts (#221) |
 | [Y2Linux 1.0 Beta 9.3.48 report](validation/Y2-LINUX-1.0-BETA-9.3.48.md) | Beta 9.3.48 (Baseline 300): review of the player's screens (Y2Reborn PR #240): playlist moves end with their page, Storage banner and scrolling actions, CJK lyrics no longer blank, Reborn Light leaves films alone, less work per frame |
+| [Y2Linux 1.0 Beta 9.3.49 report](validation/Y2-LINUX-1.0-BETA-9.3.49.md) | Beta 9.3.49 (Baseline 301): Shuffle All on artist pages (Y2Reborn #245), the queue place on Now Playing (#188), a large Install ID (Y2Linux #153), skin errors in full and picture sizes named (#161) |
 | [Y2Linux 1.0 Beta 9.3.25 report](validation/Y2-LINUX-1.0-BETA-9.3.25.md) | Beta 9.3.25 (Baseline 248): videos (own hardware decoder driver, H.264 and MPEG-4 on the video chip, Videos in Reborn; early version), genres split at "/" (Y2Reborn #124) |
 | [Y2Linux 1.0 Beta 9.3.24 report](validation/Y2-LINUX-1.0-BETA-9.3.24.md) | Beta 9.3.24 (Baseline 235): SBC XQ removed (Y2Reborn #123), battery level after charging while off (#113), encoder rate log in reports |
 | [Y2Linux 1.0 Beta 9.3.19 report](validation/Y2-LINUX-1.0-BETA-9.3.19.md) | Beta 9.3.19 (Baseline 228): the update message works again and is opt-in: Update Notifications on Software Update, off by default (Y2Reborn #97) |
