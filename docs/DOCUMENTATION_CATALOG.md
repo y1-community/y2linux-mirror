@@ -13,7 +13,7 @@ document links, rather than relocating or deleting proof. See the
 [shared knowledge rules](KNOWLEDGE_BASE.md)
 and the other repository's catalog for product-wide context.
 
-Indexed pages: **389**. Explicit scope notices: **228**.
+Indexed pages: **392**. Explicit scope notices: **229**.
 
 ## Entry
 
@@ -350,6 +350,7 @@ Indexed pages: **389**. Explicit scope notices: **228**.
 | [Internal Storage setup plan](planning/INTERNAL-STORAGE-SETUP-PLAN.md) | Automatic Internal Storage: cases, safety, layout |
 | [Headphone output](HEADPHONE-OUTPUT.md) | Output level, headphone profiles (AutoEQ), DAC filter, CS43131 facts, measurement plan and player correction |
 | [Last.fm scrobbling](LASTFM.md) | User guide: set-up, what counts, offline, privacy and security |
+| [Apps](APPS.md) | User guide: add, open, update and remove other programs, start one in place of Reborn |
 | [Audiobooks](AUDIOBOOKS.md) | User guide: where books go, chapters, progress, speed and sleep timer |
 | [Storage](STORAGE.md) | User guide: the layout, the first-start setup of Internal Storage, old files, SD cards, USB copying and speed, going back to stock |
 | [Faster uploads: receive DMA plan](planning/USB-RX-DMA-MODE1-PLAN.md) | Multi-packet (mode 1) receive DMA: evidence, design, tests |
@@ -497,6 +498,9 @@ Indexed pages: **389**. Explicit scope notices: **228**.
 | [Y2Linux 1.0 Beta 8.0 report](validation/Y2-LINUX-1.0-BETA-8.0.md) | Beta 8.0 (Baseline 75): 1.0 review fixes, device check |
 | [1.0 release readiness audit](planning/V1-RELEASE-READINESS.md) | What stands between the betas and a 1.0 (2026-10-17/18) |
 | [1.0 code review](planning/V1-CODE-REVIEW.md) | Six area reviews: bugs B1–B8, fixes, coverage |
+| [Programs on Y2Linux](planning/PROGRAMS-PLAN.md) | Design, owner decision and player results |
+| [Writing a program for Y2Linux](developer/PROGRAMS.md) | Source contract |
+| [Developing for Y2Linux](developer/README.md) | Developer entry page |
 | [POWER-FINAL-33 — Reborn skins (themes)](validation/Y2-PLATFORM-V1-POWER-FINAL-33.md) | Installed candidate report |
 | [POWER-FINAL-32 — deep idle during screen-off playback](validation/Y2-PLATFORM-V1-POWER-FINAL-32.md) | Sealed candidate report (in 33) |
 | [POWER-FINAL-31 — folder-first artwork and metadata formats](validation/Y2-PLATFORM-V1-POWER-FINAL-31.md) | Sealed candidate report (in 33) |
