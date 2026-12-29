@@ -416,6 +416,9 @@ Indexed pages: **392**. Explicit scope notices: **229**.
 | [Y2Linux 1.0 Beta 9.3.73 report](validation/Y2-LINUX-1.0-BETA-9.3.73.md) | Beta 9.3.73 (Baseline 326): F94 Mac-named and damaged SD cards in the library (Y2Linux #201, PR #202); F95 slow cards (Y2Linux #191); book pages build only the shown rows (Y2Linux #192); Up Next keeps its place (Y2Linux #193); FLAC seek and Bluetooth switch (Y2Reborn #318, #327); chapter reads repeated (Y2Reborn #276); build packages in every release (Y2Linux #196) |
 | [Y2Linux 1.0 Beta 9.3.76 report](validation/Y2-LINUX-1.0-BETA-9.3.76.md) | Beta 9.3.76 (Baseline 332): programs beside Reborn (Y2Linux #189, #183, Y2Reborn #260); F87 follow-up: a powered-off MD1 with a stuck clock request is left out of the sleep conditions; Play after the queue ran out (Y2Reborn #319); scroll glide and Cover Flow edges (Y2Reborn #301, #266) |
 | [Y2Linux 1.0 Beta 9.3.77 report](validation/Y2-LINUX-1.0-BETA-9.3.77.md) | Beta 9.3.77 (Baseline 333): a slider's wheel step no longer waits for the session to be saved (Y2Linux #205) |
+| [Y2Linux 1.0 Beta 9.3.78 report](validation/Y2-LINUX-1.0-BETA-9.3.78.md) | Beta 9.3.78 (Baseline 335): skin store on the player (Get Skins, signed catalogue), a skin that ends two starts is set aside, three skins renamed; "Couldn't Start" notices a card changed as it appears |
+| [Y2Linux 1.0 Beta 9.3.79 report](validation/Y2-LINUX-1.0-BETA-9.3.79.md) | Beta 9.3.79 (Baseline 337): in a folder of several albums a song's own cover comes before the folder's picture (Y2Reborn #323); Get Skins without Wi-Fi leads to Wi-Fi |
+| [Y2Linux 1.0 Beta 9.3.80 report](validation/Y2-LINUX-1.0-BETA-9.3.80.md) | Beta 9.3.80 (Baseline 343): program interface 2 (isolated apps with permissions), SDK, app store (opened empty), app drawer on holding Back, the picture kept between two programs |
 | [Y2Linux 1.0 Beta 9.3.25 report](validation/Y2-LINUX-1.0-BETA-9.3.25.md) | Beta 9.3.25 (Baseline 248): videos (own hardware decoder driver, H.264 and MPEG-4 on the video chip, Videos in Reborn; early version), genres split at "/" (Y2Reborn #124) |
 | [Y2Linux 1.0 Beta 9.3.24 report](validation/Y2-LINUX-1.0-BETA-9.3.24.md) | Beta 9.3.24 (Baseline 235): SBC XQ removed (Y2Reborn #123), battery level after charging while off (#113), encoder rate log in reports |
 | [Y2Linux 1.0 Beta 9.3.19 report](validation/Y2-LINUX-1.0-BETA-9.3.19.md) | Beta 9.3.19 (Baseline 228): the update message works again and is opt-in: Update Notifications on Software Update, off by default (Y2Reborn #97) |
@@ -501,6 +504,8 @@ Indexed pages: **392**. Explicit scope notices: **229**.
 | [1.0 release readiness audit](planning/V1-RELEASE-READINESS.md) | What stands between the betas and a 1.0 (2026-10-17/18) |
 | [1.0 code review](planning/V1-CODE-REVIEW.md) | Six area reviews: bugs B1–B8, fixes, coverage |
 | [Programs on Y2Linux](planning/PROGRAMS-PLAN.md) | Design, owner decision and player results |
+| [Apps for everyone](planning/APP-PLATFORM-PLAN.md) | Plan: isolation, permissions, SDK 2, app store |
+| [Make an app](developer/APP-GUIDE.md) | Guide to the SDK, from an empty folder to the store |
 | [Writing a program for Y2Linux](developer/PROGRAMS.md) | Source contract |
 | [Developing for Y2Linux](developer/README.md) | Developer entry page |
 | [POWER-FINAL-33 — Reborn skins (themes)](validation/Y2-PLATFORM-V1-POWER-FINAL-33.md) | Installed candidate report |

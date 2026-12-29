@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 pub mod catalog;
 pub mod client;
+mod curtain;
 pub mod daemon;
 mod failed;
 mod front;
@@ -11,7 +12,10 @@ pub mod input;
 pub mod install;
 pub mod policy;
 mod running;
+mod sandbox;
 mod server;
+mod sound;
+mod storage;
 
 use super::Command;
 use crate::reply::{Outcome, Reply};

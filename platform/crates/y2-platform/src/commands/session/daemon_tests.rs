@@ -54,6 +54,14 @@ impl Player {
             "/usr/libexec/reborn-splash",
             &format!("echo \"screen $1\" >> {log}\ntrap 'echo screen-end >> {log}; exit 0' TERM\nwhile :; do sleep 0.02; done"),
         );
+        // The starter: what it was given, then the program as this test's user.
+        player.script(
+            "/usr/libexec/y2/y2-app-run",
+            &format!("echo \"runs as $1 $2 $3\" >> {log}\nshift 3\nexec \"$@\""),
+        );
+        player
+            .fixture
+            .put("/proc/self/status", "Name:\tx\nSeccomp:\t0\n");
         (player, stop)
     }
 
@@ -78,7 +86,7 @@ impl Player {
     }
 
     fn offer(&self, id: &str, role: &str, text: &str) -> String {
-        let folder = format!("/media/internal/Apps/{id}");
+        let folder = format!("/media/internal/music/Apps/{id}");
         let manifest = json!({"schema": 1, "id": id, "name": id, "version": "1", "api": 1,
             "role": role, "exec": "bin/run"});
         self.fixture
@@ -187,7 +195,16 @@ fn an_app_is_opened_from_the_home_and_returns_to_it() {
     // y2p_core::front's own test.
     assert!(gone.is_ok());
     player.wait("the home is back", |p| p.count("player") == 2);
-    assert_eq!(player.log(), ["player", "player-end", "hello", "player"]);
+    assert_eq!(
+        player.log(),
+        [
+            "player",
+            "player-end",
+            "runs as 20000 30001,30002,30003 1",
+            "hello",
+            "player"
+        ]
+    );
     player.stop().unwrap();
     assert_eq!(
         player.front().as_deref(),
@@ -406,7 +423,31 @@ fn a_program_is_checked_before_it_is_copied() {
     refused("exec", json!("bin/other"), "no_program_file");
     refused("id", json!("../x"), "manifest_id");
     refused("id", json!("player"), "part_of_the_system");
-    refused("api", json!(2), "needs_newer_player");
+    refused("api", json!(3), "needs_newer_player");
+    refused(
+        "permissions",
+        json!(["sound"]),
+        "manifest_permissions", // interface 1 has none
+    );
+    // One for a newer player says so, whatever else in it is unknown here.
+    let mut newer = written.clone();
+    newer["api"] = json!(3);
+    newer["permissions"] = json!(["telepathy"]);
+    player.fixture.put_json(&manifest, &newer);
+    let refusal = install::install(root, &folder).unwrap_err();
+    assert_eq!(refusal, "needs_newer_player");
+    for (role, permissions, reason) in [
+        ("app", json!(["telepathy"]), "manifest_unreadable"),
+        ("app", json!(["sound", "sound"]), "manifest_permissions"),
+        ("home", json!(["sound"]), "manifest_home_needs_full_access"),
+    ] {
+        let mut changed = written.clone();
+        changed["api"] = json!(2);
+        changed["role"] = json!(role);
+        changed["permissions"] = permissions;
+        player.fixture.put_json(&manifest, &changed);
+        assert_eq!(install::install(root, &folder).unwrap_err(), reason);
+    }
     refused("power", json!("program"), "manifest_image_only_field");
     player.fixture.put_json(&manifest, &written);
     let link = player.fixture.path(&format!("{folder}/link"));
@@ -434,4 +475,238 @@ fn a_program_is_checked_before_it_is_copied() {
         assert!(!player.fixture.exists(gone), "{gone}");
     }
     assert_eq!(install::remove(root, "tool").unwrap_err(), "not_installed");
+}
+
+/// A home that waits, an app with `permissions` whose Python is `body`, and the session running.
+fn with_app(permissions: Value, body: &str) -> Player {
+    let (mut player, stop) = Player::new();
+    player.image_home("while :; do sleep 0.02; done");
+    let body = TALK.replace("os.environ['LOG']", &format!("{:?}", player.log_path())) + body;
+    let folder = player.offer("tool", "app", &format!("#!/usr/bin/env python3\n{body}\n"));
+    let manifest = json!({"schema": 1, "id": "tool", "name": "Tool", "version": "1", "api": 2,
+        "role": "app", "exec": "bin/run", "permissions": permissions});
+    player
+        .fixture
+        .put_json(&format!("{folder}/manifest.json"), &manifest);
+    install::install(&player.fixture.root, &folder).unwrap();
+    player.start(stop);
+    player.wait("the home", |p| p.front().as_deref() == Some("player"));
+    player
+}
+
+/// Ask over the socket and keep the answer (and what came with it) in the log.
+const ASK: &str = r#"
+def ask(line):
+    say(line)
+    text, fds, _, _ = socket.recv_fds(s, 4096, 1)
+    log.write(text.decode().strip() + '\n')
+    return fds
+"#;
+
+#[test]
+fn an_app_runs_as_its_own_user_and_can_ask_nothing_about_others() {
+    let body = format!(
+        "{ASK}\nlog.write(os.environ['Y2_SESSION_SOCKET'][-24:] + '\\n')\n\
+         log.write(','.join(k for k in os.environ if k.startswith('SECRET')) + '.\\n')\n\
+         for op in ['open\",\"id\":\"tool', 'home', 'status', 'nonsense', 'sound', 'volume']:\n    \
+         ask('{{\"op\":\"' + op + '\"}}')\n\
+         ask('{{\"id\":1,\"command\":{{\"op\":\"sleep_prepare\"}}}}')\n\
+         ask('{{\"op\":\"file\",\"path\":\"sd/a\"}}')\n\
+         log.write('done\\n')\ntime.sleep(60)"
+    );
+    let mut player = with_app(json!([]), &body);
+    player.ask("open", Some("tool")).unwrap();
+    player.wait("its questions", |p| p.count("done") == 1);
+    assert_eq!(player.count("runs as 20000 30001 0"), 1);
+    assert_eq!(player.count("/run/y2-app/session.sock"), 1);
+    let refused = r#"{"ok":false,"reason":"not_allowed"}"#;
+    assert_eq!(player.count(refused), 8, "{:?}", player.log());
+    assert_eq!(
+        player.front().as_deref(),
+        Some("tool"),
+        "nothing it asked was done"
+    );
+    player.ask("close", None).unwrap();
+    player.wait("the home again", |p| p.front().as_deref() == Some("player"));
+    player.stop().unwrap();
+}
+
+#[test]
+fn an_app_opened_over_another_one_opens() {
+    let mut player = with_app(json!([]), "time.sleep(60)");
+    player.install("other", "app", "time.sleep(60)");
+    player.ask("open", Some("tool")).unwrap();
+    player.wait("the first app", |p| p.front().as_deref() == Some("tool"));
+    player.ask("open", Some("other")).unwrap();
+    player.wait("the second app", |p| p.front().as_deref() == Some("other"));
+    player.ask("close", None).unwrap();
+    player.wait("the home again", |p| p.front().as_deref() == Some("player"));
+    player.stop().unwrap();
+}
+
+#[test]
+fn files_come_from_the_storages_alone() {
+    let names = [
+        "sd/Books/a.txt",
+        "sd/Books",
+        "sd/../data/secret",
+        "sd/link",
+        "sd/Books/../../../data/secret",
+        "data/secret",
+        "/data/secret",
+        "sd/pipe",
+        "sd/none",
+        "internal/song",
+    ];
+    let body = format!(
+        "{ASK}\nimport json, stat\nfor name in json.loads({:?}):\n    \
+         fds = ask(json.dumps({{'op': 'file', 'path': name}}))\n    \
+         kind = [os.read(f, 99).decode() if stat.S_ISREG(os.fstat(f).st_mode) \
+         else ' '.join(sorted(os.listdir(f))) for f in fds]\n    \
+         log.write(name + ' = ' + str(kind) + '\\n')\nlog.write('done\\n')\ntime.sleep(60)",
+        json!(names).to_string()
+    );
+    let mut player = with_app(json!(["files"]), &body);
+    player
+        .fixture
+        .put("/media/sd/Books/a.txt", "words")
+        .put("/media/internal/music/song", "la")
+        .put("/data/secret", "hidden");
+    let link = player.fixture.path("/media/sd/link");
+    std::os::unix::fs::symlink(player.fixture.path("/data/secret"), link).unwrap();
+    let pipe = player.fixture.path("/media/sd/pipe");
+    let made = std::process::Command::new("mkfifo").arg(pipe).status();
+    assert!(made.unwrap().success());
+    player.ask("open", Some("tool")).unwrap();
+    player.wait("its questions", |p| p.count("done") == 1);
+    assert_eq!(player.count("sd/Books/a.txt = ['words']"), 1);
+    assert_eq!(player.count("sd/Books = ['a.txt']"), 1);
+    assert_eq!(player.count("internal/song = ['la']"), 1);
+    for name in names
+        .iter()
+        .filter(|n| !["sd/Books/a.txt", "sd/Books", "internal/song"].contains(n))
+    {
+        assert_eq!(
+            player.count(&format!("{name} = []")),
+            1,
+            "{name}: {:?}",
+            player.log()
+        );
+    }
+    player.stop().unwrap();
+}
+
+#[test]
+fn an_app_that_talks_too_much_is_dropped_and_the_player_still_listens() {
+    let body = "try:\n    for _ in range(100000): say('{\"op\":\"volume\",\"change\":1}' * 1 + '\\n' * 40)\n\
+                except OSError: log.write('dropped\\n')\ntime.sleep(60)";
+    let mut player = with_app(json!(["sound"]), body);
+    player.ask("open", Some("tool")).unwrap();
+    player.wait("the end of its connection", |p| p.count("dropped") == 1);
+    player.ask("close", None).unwrap();
+    player.wait("the home again", |p| p.front().as_deref() == Some("player"));
+    player.stop().unwrap();
+}
+
+#[test]
+fn a_player_that_cannot_isolate_opens_no_app() {
+    let mut player = with_app(json!([]), "time.sleep(60)");
+    player.fixture.put("/proc/self/status", "Name:\tx\n");
+    let refused = player.ask("open", Some("tool")).unwrap_err();
+    assert_eq!(refused, "isolation_unavailable");
+    assert_eq!(player.front().as_deref(), Some("player"));
+    player.stop().unwrap();
+}
+
+/// A curtain that tells its look, frees the display when the program is gone and ends once the next
+/// one has drawn (here: when the session lets go of it, or after a while).
+fn with_curtain(player: &Player) {
+    let log = player.log_path();
+    player.script(
+        "/usr/libexec/y2/y2-curtain",
+        &format!(
+            "echo \"curtain $2\" >> {log}\necho 1\nwhile kill -0 $1 2>/dev/null && \
+             ! grep -q '^State:.Z' /proc/$1/status; do sleep 0.01; done\necho 2\n\
+             echo curtain-free >> {log}\nsleep 0.05"
+        ),
+    );
+}
+
+#[test]
+fn the_last_picture_stays_on_between_two_programs() {
+    let mut player = with_app(json!([]), "time.sleep(60)");
+    with_curtain(&player);
+    player.ask("open", Some("tool")).unwrap();
+    player.wait("the app", |p| p.front().as_deref() == Some("tool"));
+    let light = "/sys/class/backlight/y2-backlight/bl_power";
+    let lit = |p: &Player| fs::read_to_string(p.fixture.path(light)).unwrap() == "0\n";
+    assert!(lit(&player), "never dark in between");
+    std::thread::sleep(Duration::from_millis(300));
+    player.ask("close", None).unwrap();
+    player.wait("the home again", |p| p.front().as_deref() == Some("player"));
+    assert!(lit(&player));
+    let log = fs::read_to_string(player.log_path()).unwrap();
+    let curtain: Vec<&str> = log.lines().filter(|l| l.starts_with("curtain")).collect();
+    assert_eq!(
+        curtain,
+        [
+            "curtain open",
+            "curtain-free",
+            "curtain back",
+            "curtain-free"
+        ]
+    );
+    player.stop().unwrap();
+}
+
+#[test]
+fn without_a_picture_to_keep_the_switch_is_dark() {
+    let mut player = with_app(json!([]), "time.sleep(60)");
+    player.script("/usr/libexec/y2/y2-curtain", "exit 1");
+    player.ask("open", Some("tool")).unwrap();
+    player.wait("the app", |p| p.front().as_deref() == Some("tool"));
+    let light = player
+        .fixture
+        .path("/sys/class/backlight/y2-backlight/bl_power");
+    assert_eq!(fs::read_to_string(light).unwrap(), "4\n");
+    player.stop().unwrap();
+}
+
+#[test]
+fn holding_back_in_an_app_starts_the_home_with_its_apps_open() {
+    let (mut player, stop) = Player::new();
+    let log = player.log_path();
+    player.image_home(&format!(
+        "echo \"apps=$Y2_SESSION_APPS\" >> {log}\nwhile :; do sleep 0.02; done"
+    ));
+    player.install("tool", "app", "time.sleep(60)");
+    // Bit 158 (Back) of the device's keys; a pipe stands in for its node.
+    let word = 158 / libc::c_ulong::BITS;
+    let bitmap = format!(
+        "{:x}{}",
+        1u64 << (158 % libc::c_ulong::BITS),
+        " 0".repeat(word as usize)
+    );
+    player
+        .fixture
+        .put("/sys/class/input/event0/device/capabilities/key", &bitmap)
+        .mkdir("/dev/input");
+    let node = player.fixture.path("/dev/input/event0");
+    let made = std::process::Command::new("mkfifo").arg(&node).status();
+    assert!(made.unwrap().success());
+    // Open for both, so that neither end waits for the other.
+    let mut button = fs::File::options()
+        .read(true)
+        .write(true)
+        .open(&node)
+        .unwrap();
+    player.start(stop);
+    player.wait("the home", |p| p.count("apps=") == 1);
+    player.ask("open", Some("tool")).unwrap();
+    player.wait("the app", |p| p.front().as_deref() == Some("tool"));
+    let mut press = vec![0u8; 2 * std::mem::size_of::<libc::c_long>()];
+    press.extend([1, 0, 158, 0, 1, 0, 0, 0]);
+    std::io::Write::write_all(&mut button, &press).unwrap();
+    player.wait("the home with its apps", |p| p.count("apps=tool") == 1);
+    player.stop().unwrap();
 }

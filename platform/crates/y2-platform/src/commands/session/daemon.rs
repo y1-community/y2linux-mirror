@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 use super::{
     catalog::{self, Entry, LAST_FAILURE},
+    curtain::Curtain,
     failed::{self, Failed},
     front, input,
     running::{self, End, Running},
@@ -48,6 +49,10 @@ pub struct Session {
     stop: OwnedFd,
     /// The default home runs whatever is chosen, until the next start.
     default_only: bool,
+    /// The picture between two programs, while the next one starts.
+    pub(super) curtain: Option<Curtain>,
+    /// The app the owner left with Back held: the home starts with its apps open.
+    pub(super) left: Option<String>,
     /// Test clocks run faster.
     scale: f64,
 }
@@ -93,6 +98,8 @@ impl Session {
             },
             stop,
             default_only: false,
+            curtain: None,
+            left: None,
             scale,
         };
         session.identity = session.identity_of(std::process::id().into())?;
@@ -233,6 +240,7 @@ impl Session {
     fn failed(&self, entry: &Entry, end: &End, home_replaced: bool) {
         let (reason, status) = match end {
             End::Exited(status) => running::describe(*status),
+            End::NoSpace => ("no_space", None),
             _ => ("no_first_frame", None),
         };
         let record = LastFailure {
@@ -250,9 +258,11 @@ impl Session {
     /// An app, until it ends or is left. Whatever happened, the home follows.
     fn app(&mut self, entry: &Entry) -> Result<End, Failure> {
         let (end, _) = self.once(entry)?;
-        if matches!(&end, End::Exited(status) if !status.success()) {
+        let crashed = matches!(&end, End::Exited(status) if !status.success());
+        if crashed || matches!(end, End::NoSpace) {
             self.failed(entry, &end, false);
         }
+        self.left = matches!(end, End::Apps).then(|| entry.id().to_owned());
         Ok(end)
     }
 
@@ -301,7 +311,11 @@ impl Session {
             let end = match end {
                 End::Open(app) => {
                     attempts = 0;
-                    self.app(&app)?
+                    let mut end = self.app(&app)?;
+                    while let End::Open(next) = end {
+                        end = self.app(&next)?;
+                    }
+                    end
                 }
                 end @ (End::Exited(_) | End::NoFirstFrame) => {
                     match self.after(&home, &end, seconds, &mut attempts) {
