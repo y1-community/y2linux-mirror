@@ -1,5 +1,65 @@
 # Roadmap gap audit
 
+## Beta 10: apps in their own drawer, Skins as a gallery, Settings with room — admission, 2026-12-29
+
+**Boundary.** Production scope, Y2Reborn: the feature baseline's "shape of the player" changes (owner's word,
+2026-12-29): nine Settings places instead of eight, Skins one of them, Battery part of Display & Battery, and Apps
+off Home into the drawer. The image gains 280 kB of skin pictures. No hardware, kernel, memory, partition or `/data`
+schema change. Plan: Y2Reborn `docs/ui/REBORN-APPS-SKINS-SETTINGS-PLAN.md`.
+
+**Evidence.** Source at Reborn `7ffc6881` (Beta 9.3.83) with the redesign on top; host tests, the platform gate and
+previews drawn on the computer in Reborn, Reborn Light and three skins. No player was read for this audit, and
+nothing of the redesign has run on one.
+
+| Area | Before | Now in source |
+|---|---|---|
+| Apps | a row on Home, All Apps, the drawer | the drawer only: order, updates, removing, start screen |
+| Skins | a list under Display & Skin | a place of Settings, a gallery with pictures |
+| Settings | eight places, up to six rows a page | nine places with a panel, up to five rows (Sound Quality six) |
+| Saved state | `settings.json` | two new optional fields (`app_order`, `knows_drawer`); older versions skip them |
+
+**Open before Beta 10.** On a player: the wheel in the drawer, holding Back, the gallery's and the panel's speed with a
+large library, Restore Previous System with a changed app order. The unified media browsing work is tested in its own
+session and belongs to the same release.
+
+**On the player, 2026-12-29** (9.3.85 build 348, then 9.3.86 build 349; Reborn `ad852877`, Y2Linux `54142c75`, with the
+unified browsing work merged). Wheel, menu, Move, Get Apps, Manage, opening and closing an app, the nine places with their
+panel, the gallery and changing to a skin and back: as planned, driven by `rebornctl` and read off the screen. A
+changed app order survives a restart. Frames while the wheel turns, 9.3.86: 31-33 ms apart in Settings and the gallery,
+31 ms in the song list with 5,345 tracks, no missed frame. Restore Previous System to 9.3.84 starts normally; 9.3.84 drops
+the app order when it next saves, so it starts from the default after updating again. A restored-from build is refused
+afterwards ("downgrade/replay refused"), as designed: a newer sequence is needed.
+Not tested on a player: holding the real Back button on Home, Update All and Update with a real update, more than one
+page of apps.
+
+**Gate decision.** Source work, a test build and its installation on the owner's player are admitted once the player is
+free. Milestones stay as they are.
+
+**Release, 2026-12-29.** The owner approved the name Beta 10, pushing and publishing. 9.3.87 (build 350) added Settings in
+two halves on every page; the release build 351 (Linux `6c2bb993`, Reborn `2bf05d47`) was installed over the air and looked
+through on the owner's player: state files unchanged, 31 ms a frame in Settings and the gallery, no missed frame, an app
+opened as a user of its own and left. Still open, and named in the release notes: Update and Update All with a real update,
+more than one page of apps.
+
+## One way to browse every kind of media — admission, 2026-12-29
+
+**Boundary.** Production scope, Y2Reborn only: Videos and Audiobooks get Music's kind of start page, folders and
+menus, and podcasts copied to the player get a shelf (owner's word, 2026-12-29). No hardware, kernel, memory,
+partition or `/data` schema change. Plan: Y2Reborn `docs/ui/REBORN-UNIFIED-BROWSING-PLAN.md`.
+
+**Evidence.** Source at Reborn `42f5ba05` (Beta 9.3.81), previews drawn on the computer, the open issues of both
+repositories read on 2026-12-29. No player was read for this audit.
+
+| Area | Before | Plan |
+|---|---|---|
+| Videos | one flat list, resume not shown | start page, folders, Continue, Watched |
+| Audiobooks | one list | start page, authors, folders |
+| Podcasts | songs, or audiobooks | a shelf of their own, from storage only |
+| State files | `videos.json`, `books.json` | the same shapes; `videos-seen.json` is new and unknown to older versions |
+
+**Gate decision.** Source work, a test build and its installation on the owner's player are admitted. Milestones stay
+as they are. Pushing and publishing wait for the owner.
+
 ## Apps for everyone: isolation, SDK and store — admission, 2026-12-29
 
 **Boundary.** Production scope: apps change from "root, install only what you trust" to isolated programs with
