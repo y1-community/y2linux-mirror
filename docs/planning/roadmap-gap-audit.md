@@ -37,6 +37,52 @@ full verification boundary. Do not rehash the unchanged entire source tree or
 redo ROM/SPFT provenance without relevant cause. A documentation-only request
 never triggers a build or hardware operation to fill a missing audit datum.
 
+## Version updates: Linux 6.18.71, Buildroot 2026.08.3 and the libraries — admission, 2026-12-29
+
+**Boundary.** Kernel and userspace versions. The kernel stays on the 6.18 long-term branch; the memory map, partitions,
+`/data` schema, features and hardware scope do not change. The owner chose the list and asked for a test build on their
+player.
+
+**Evidence.** Source at Y2Linux `c33bb685` and Y2Reborn `08763705` (Beta 10.1, `baseline-353`). The owner's player, read
+over SSH on 2026-12-29, runs 1.0.0-beta.10.1 with kernel 6.18.56. Results on the player are added below.
+
+| Area | Before | Now in source |
+|---|---|---|
+| Kernel | 6.18.56 | 6.18.71; 54 patches, 39 unchanged, 14 merged by the tool, `0058` (USB sleep) by hand |
+| Buildroot | 2026.08 | 2026.08.3 |
+| USB file transfer | uMTP-Responder before 2.0 | 2.0.0; our eight patches ported, emoji names now upstream's |
+| Security and network | OpenSSL 4.0.3, curl 8.22, D-Bus 1.16.2, Dropbear 2026.94, OpenSSH 10.6p1 | 4.0.4, 8.24.0, 1.16.6, 2026.95, 10.6p2 |
+| Media and Bluetooth | FFmpeg 9.0.2, BlueZ 5.87, Mesa 26.2.4 | 9.0.3, 5.88, 26.2.8 |
+| Libraries and tools | GLib 2.90.1, SQLite 3.54.0, zlib 1.3.2, expat 2.9.0, PCRE2 10.49, libffi 3.8.0, exfatprogs 1.4.3, procps-ng 4.0.7, iperf3 3.22 | 2.90.3, 3.55.0, 1.4, 2.11.0, 10.50, 3.8.3, 1.4.5, 4.0.8, 3.22.2 |
+| Rust crates | tar, serde, serde_json, libc, regex, flate2, dbus | their newest release in the same major version |
+
+**Left out on purpose.** Linux 7.4, FFmpeg 9.1, OpenSSL 4.1, Mesa 26.3, fdk-aac 3, Rust 1.101, Buildroot 2026.11 and
+Alpine 3.25: larger steps without a gain for the player now.
+
+**Risk.** The kernel changed in files our patches touch: the MediaTek timer, display (CRTC, DSI), I2C, MUSB and the USB
+network gadget. Those need a player: screen off and on, sleep and wake, USB network, file transfer and the touch wheel.
+
+**Gate decision.** Source work, a test build and its installation on the owner's player are admitted. Publishing needs the
+owner's word. Milestones stay as they are.
+
+**On the player, 2026-12-29** (1.0.0-beta.10.2, build 354, sequence 25900; Y2Linux `2d79136d`, Reborn `4cca827c`; ST7701S
+panel). Update installed and Acknowledged; health as on 10.1; no new kernel warning.
+
+| Check | Result |
+|---|---|
+| USB file transfer | every file operation passes; 64 MiB 16.0 MB/s to the player, 37.8 MB/s back (10.1: 14.5 and 37.6); SSH 22 MB/s as before |
+| Playback, wired output | MP3, FLAC up to 96 kHz, AAC and WAV play, pause, resume and seek; the 25 decoder fixtures pass |
+| Video | nine of ten test videos: at most one frame dropped; 1440p in software drops 11-19 in 10 s (one run on 10.1: 3). FFmpeg 9.0.2 and 9.0.3 decode it equally fast on the player (24.0 ms a frame) |
+| Sleep | one deep sleep of 42.5 s, RTC wake, `r13=0xe8060000`; Wi-Fi and SD card back. Run with the cable in; later rounds were refused because the service binds the gadget again (`gadget_unbound`) |
+| Network, storage, screen | Wi-Fi, HTTPS (an expired certificate is refused), NTP; SD card 24 MB/s write, 69 MB/s read; Bluetooth radio and scan; menus, drawer, two apps |
+
+One audio xrun at the start of a 1080p video did not come back in eight more starts.
+Not tested on a player: how it sounds, a Bluetooth headset, the real wheel and buttons, sleep without the cable, battery
+drain, the GC9503V panel, exFAT repair, Restore Previous System.
+
+**Release, 2026-12-29.** The owner approved publishing build 354 as Beta 10.2. The open checks above are named in the release
+notes.
+
 ## Beta 10: apps in their own drawer, Skins as a gallery, Settings with room — admission, 2026-12-29
 
 **Boundary.** Production scope, Y2Reborn: the feature baseline's "shape of the player" changes (owner's word,

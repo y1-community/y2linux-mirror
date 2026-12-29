@@ -72,7 +72,7 @@ Every page of this repository, checked by `python3 tools/development/check-docs.
 | [USB device and owner file transfer v1](architecture/platform-usb-v1.md) | USB network and verified transfer for developers |
 | [Network, clock and entropy contract v1](architecture/platform-network-time-v1.md) | Network states, clock, entropy |
 | [Owner reset and state export](architecture/platform-maintenance-v1.md) | Resets and state export |
-| [Reborn FFmpeg 9.0.2 production build](architecture/reborn-ffmpeg9-build.md) | The FFmpeg build Reborn uses |
+| [Reborn FFmpeg 9.0.3 production build](architecture/reborn-ffmpeg9-build.md) | The FFmpeg build Reborn uses |
 
 ## Design
 
@@ -126,6 +126,7 @@ Every page of this repository, checked by `python3 tools/development/check-docs.
 
 | Page | What it holds |
 | --- | --- |
+| [Y2Linux 1.0 Beta 10.2: a newer base](validation/Y2-LINUX-1.0-BETA-10.2.md) | Changes, tests and known issues |
 | [Y2Linux 1.0 Beta 10.1: apps can bring music onto the player](validation/Y2-LINUX-1.0-BETA-10.1.md) | Changes, tests and known issues |
 | [Y2Linux 1.0 Beta 10: apps, skins, and a new look for finding your way around](validation/Y2-LINUX-1.0-BETA-10.md) | Changes, tests and known issues |
 | [Y2Linux 1.0 Beta 9.3.81: a start screen can be chosen again](validation/Y2-LINUX-1.0-BETA-9.3.81.md) | Changes, tests and known issues |
