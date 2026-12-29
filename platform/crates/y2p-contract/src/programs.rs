@@ -1,15 +1,15 @@
 //! Programs: what a manifest says (`manifest.json`), which one is in front (`front.json`), the
-//! owner's choice of home, and what `y2-platform app` answers (docs/planning/PROGRAMS-PLAN.md).
+//! owner's choice of home, and what `y2-platform app` answers (docs/design/programs.md).
 // SPDX-License-Identifier: MIT
 use crate::lenient;
 use crate::power::ProcessIdentity;
 use serde::{Deserialize, Serialize};
 
 /// The version of the program interface: a manifest asking for a newer one is refused.
-pub const API: u32 = 2;
+pub const API: u32 = 3;
 
 /// What an app may use beyond the screen, the buttons and its own folder. The owner reads it before
-/// installing; the session enforces it (docs/planning/APP-PLATFORM-PLAN.md).
+/// installing; the session enforces it (docs/design/app-isolation.md).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Permission {
@@ -18,6 +18,8 @@ pub enum Permission {
     /// Reading Internal Storage and the SD card.
     Files,
     Vibration,
+    /// Adding, listing and removing music in its own folder on each storage (since interface 3).
+    Music,
     /// Runs as root with everything: never in the store.
     FullAccess,
 }
@@ -25,6 +27,14 @@ pub enum Permission {
 impl Permission {
     /// What a program written for interface 1, which had no permissions, gets.
     pub const ORDINARY: [Self; 4] = [Self::Sound, Self::Network, Self::Files, Self::Vibration];
+
+    /// The first interface that has it.
+    pub fn since(self) -> u32 {
+        match self {
+            Self::Music => 3,
+            _ => 2,
+        }
+    }
 }
 
 /// What a program is for.

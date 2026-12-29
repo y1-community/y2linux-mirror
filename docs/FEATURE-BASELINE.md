@@ -11,7 +11,7 @@ change, and what waits until after 1.0. Contributions are measured against it; h
 played well, with a battery that lasts. Everything else (radio, audiobooks, Last.fm, video, skins) serves that or
 stays out of its way. A feature belongs in Reborn when it makes listening to your own library better for most
 people, works without a network, and costs no battery while it is not used. Things only some people want are for
-skins now and for plugins after 1.0 ([plugins plan](planning/PLUGINS-PLAN.md)), not for the core.
+skins and [apps](APPS.md), not for the core.
 
 ## The four kinds of change
 
@@ -119,12 +119,12 @@ features that are in releases but tried on few players; they get Fixes, not grow
 
 Not rejected, just not now. Issues for these stay open with the label `after-1.0`; pull requests for them are
 closed with a link here, so keep the branch in your fork. Each needs the maintainer's yes before work on it
-starts again, and most of it is meant for plugins rather than the core.
+starts again, and some of it fits an app better than the core.
 
 | Area | What waits | Open issues and pull requests |
 |---|---|---|
 | Sound path | 24-bit, 48 kHz or higher, bit-perfect, USB DAC output, headphone measurement | [Y2Linux #162](https://github.com/SchulzCode/Y2Linux/issues/162), [Y2Linux #163](https://github.com/SchulzCode/Y2Linux/issues/163) (PR), [Y2Reborn #232](https://github.com/SchulzCode/Y2Reborn/issues/232) (PR), [Y2Reborn #167](https://github.com/SchulzCode/Y2Reborn/issues/167) (PR) |
-| Media servers and network sources | Navidrome, Jellyfin, Plex, Subsonic, Audiobookshelf, network shares, any cloud | [Y2Reborn #190](https://github.com/SchulzCode/Y2Reborn/issues/190), [Y2Reborn #227](https://github.com/SchulzCode/Y2Reborn/issues/227), [Y2Reborn #127](https://github.com/SchulzCode/Y2Reborn/issues/127) (PR) |
+| Media servers and network sources | Streaming inside Reborn from Navidrome, Jellyfin, Plex, Subsonic, Audiobookshelf, network shares, any cloud. Copying music from them onto the player is a matter for apps since Beta 10.1: [SYNC-APPS.md](developer/SYNC-APPS.md) | [Y2Reborn #190](https://github.com/SchulzCode/Y2Reborn/issues/190), [Y2Reborn #127](https://github.com/SchulzCode/Y2Reborn/issues/127) (PR) |
 | Other software on the player | Sockets into Reborn, import APIs, plugins inside Reborn (separate programs: [PROGRAMS.md](developer/PROGRAMS.md), owner decision 2026-12-27) | [Y2Linux #168](https://github.com/SchulzCode/Y2Linux/issues/168) (PR), [Y2Reborn #243](https://github.com/SchulzCode/Y2Reborn/issues/243) (PR), [Y2Reborn #226](https://github.com/SchulzCode/Y2Reborn/issues/226) |
 | Video beyond what plays today | Downloads, streaming, new sources | [Y2Reborn #230](https://github.com/SchulzCode/Y2Reborn/issues/230) (PR) |
 | New listening services | ListenBrainz and other scrobblers, podcast feeds and downloads | [Y2Reborn #211](https://github.com/SchulzCode/Y2Reborn/issues/211), [Y2Reborn #19](https://github.com/SchulzCode/Y2Reborn/issues/19) |
