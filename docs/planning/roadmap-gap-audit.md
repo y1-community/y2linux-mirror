@@ -37,6 +37,29 @@ full verification boundary. Do not rehash the unchanged entire source tree or
 redo ROM/SPFT provenance without relevant cause. A documentation-only request
 never triggers a build or hardware operation to fill a missing audit datum.
 
+## For You before 1.0: admission, 2026-12-30
+
+**Boundary.** The feature set. Smart mixes and suggestions stood under After 1.0; the owner approved the plan with its four
+decisions on 2026-12-30 and asked to have it built, tested and published. Kernel, memory map, partitions, sound path and
+hardware scope do not change.
+
+**Evidence.** Source at Y2Linux `a496d68d` and Y2Reborn `20a14c48` (Beta 10.3.2, `baseline-361`). The owner's player, read
+over SSH on 2026-12-30: 5,345 songs, of which 5,000 are one-second test files, and 56 counted plays of 13 songs. It can
+show whether recording, speed and sleep are right; it can't show whether the mixes are good.
+
+| Area | Before | Now in source |
+| --- | --- | --- |
+| Data in `/data/reborn` | `state/play-stats.json`: a count for each file | The same file, and `state/listening.db` beside it. An older version ignores it |
+| Settings | | Three new switches with defaults; an older version ignores them |
+| Network | Last.fm receives plays | The same. Asking Last.fm for similar music is built but hidden: it refuses keys without a Pro account since 1 December 2026 (error 33, seen on the player) |
+| Privacy | | The history is refused in images and is in no error report |
+| Energy | | One small write when a song ends, on a worker that finishes before sleep; no new wake-up |
+
+**Results.** Build 363 on the player: recording, Daily Mix, Start Mix, Keep Playing, Less Like This, sleep and restart work
+([report](../validation/Y2-LINUX-1.0-BETA-10.4.md)).
+
+**Open.** A source for music that is not on the player: the owner chooses. Taste needs weeks of real listening. Every value is a starting value.
+
 ## Version updates: Linux 6.18.71, Buildroot 2026.08.3 and the libraries — admission, 2026-12-29
 
 **Boundary.** Kernel and userspace versions. The kernel stays on the 6.18 long-term branch; the memory map, partitions,

@@ -29,6 +29,7 @@ Every page of this repository, checked by `python3 tools/development/check-docs.
 | [Videos on the Y2](VIDEO.md) | Films: formats, folders, subtitles |
 | [FM radio on the Y2](FM-RADIO.md) | FM on units that receive it |
 | [Headphone output: level, equalizer profiles, DAC filter and measurement](HEADPHONE-OUTPUT.md) | Levels, profiles, filters, safe volume |
+| [For You: mixes from what you play](FOR-YOU.md) | Mixes, suggestions, what is recorded and how to clear it |
 | [Last.fm scrobbling](LASTFM.md) | Scrobbling |
 | [Apps: other programs on your player](APPS.md) | Installing apps, permissions, start screens |
 | [Cartridge: Game Boy games and their controls](CARTRIDGE.md) | Which button does what, leaving a game, why the buttons are as they are |
@@ -131,6 +132,9 @@ Every page of this repository, checked by `python3 tools/development/check-docs.
 
 | Page | What it holds |
 | --- | --- |
+| [Y2Linux 1.0 Beta 10.4: mixes from your own music](validation/Y2-LINUX-1.0-BETA-10.4.md) | Changes, tests and known issues |
+| [Y2Linux 1.0 Beta 10.3.2: a fix for copying folders from a computer](validation/Y2-LINUX-1.0-BETA-10.3.2.md) | Changes, tests and known issues |
+| [Y2Linux 1.0 Beta 10.3.1: the same settings everywhere, a gallery for new skins](validation/Y2-LINUX-1.0-BETA-10.3.1.md) | Changes, tests and known issues |
 | [Y2Linux 1.0 Beta 10.3: games can use every button](validation/Y2-LINUX-1.0-BETA-10.3.md) | Changes, tests and known issues |
 | [Y2Linux 1.0 Beta 10.2.2: clearer texts on the player](validation/Y2-LINUX-1.0-BETA-10.2.2.md) | Changes, tests and known issues |
 | [Y2Linux 1.0 Beta 10.2.1: fixes for reported problems](validation/Y2-LINUX-1.0-BETA-10.2.1.md) | Changes, tests and known issues |
