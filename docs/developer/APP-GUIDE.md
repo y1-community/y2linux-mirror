@@ -1,12 +1,15 @@
 # Make an app
 
-> **Source-contract scope.** Interface 2 is supported from Beta 9.3.80. Interface 3 adds the `music` permission in Beta 10.1. The tool:
+> **Source-contract scope.** Interface 2 is supported from Beta 9.3.80. Interface 3 adds the `music` permission in Beta 10.1, interface 4 `"buttons": "game"` in Beta 10.3. The tool:
 > [`sdk/y2app`](../../sdk/y2app). The library: [`sdk/c`](../../sdk/c). What happens underneath:
 > [Programs on Y2Linux](PROGRAMS.md).
 
 An app is a small C or C++ program. It has the screen (480 × 360), the wheel and the buttons to itself, and with
 permissions also sound, the internet, the music and books on the player, and the motor. You write and try it on your
 computer; a player is only needed at the end.
+
+**Read [What makes a good app](APP-STANDARD.md) before you plan yours.** It says what gets an app into the store, and what is
+sent back most often. The [recipes](APP-RECIPES.md) have code to copy for settings, servers, errors and downloads.
 
 ## 1. Get the tools
 
@@ -38,6 +41,8 @@ The first line makes the folder `my-app` with an app that works. The second open
 | Volume (at the side) | Page Up, Page Down |
 | Power (screen off and on) | F1 |
 
+`AGENTS.md` and `CLAUDE.md` in the folder tell AI tools how to work on the app; delete them if you use none.
+
 Change `main.c`, run `y2app sim` again. Mistakes with memory stop the app there and say in which line, before they
 become a crash on a player.
 
@@ -60,9 +65,12 @@ int main(void) {
 }
 ```
 
-Two rules matter:
+These rules matter:
 
 - **On `Y2_END`, leave within five seconds.** After that the player ends the app.
+- **A game that needs Back held** (as a direction) says `"api": 4, "buttons": "game"` in its manifest. Then all buttons are
+  its own, and holding Power sends `Y2_MENU`: show a menu there, with a way to leave the app. In the window the arrow keys are
+  the four buttons around Select, and F2 is Power held.
 - **Wait with `y2_wait`, never with a loop or `sleep`.** An app that waits costs no battery. For a clock or an animation
   give it a time (`y2_wait(p, 1000)`), and stop the animation while `y2_lit(p)` is false.
 
@@ -212,7 +220,7 @@ end
 ```
 
 Steps: `select`, `back`, `play`, `next`, `previous`, `louder`, `quieter`, `wheel N` (minus: back), `wait MS`, `shot NAME`, `dark`, `light`,
-`end`. The store takes its pictures this way too.
+`hold NAME` and `let NAME` (a button that stays down), `menu` (Power held), `end`. The store takes its pictures this way too.
 
 ## 10. Into the store
 
@@ -221,13 +229,38 @@ Put the source into a public Git repository and fill in the
 each field and has a list to go through before. Your app is built from that source, never from a program you send. What it has to keep to, and what happens then:
 [The app store](https://github.com/SchulzCode/Y2Reborn/blob/main/docs/APP-STORE.md).
 
-Before you submit, `y2app check` finds most of what the store would send back.
+Go through the [list](APP-STANDARD.md#before-you-submit) first. `y2app check` finds most of what the store would send back.
+
+## Limits
+
+| What | At most |
+|---|---|
+| Memory of the app | 512 MB; aim for far less, since the player has 1 GB for everything |
+| Processes and threads, open files | 64, 512 |
+| One file the app saves itself | 256 MB. An app that leaves less than 32 MB on the player's own storage is ended |
+| An answer of `y2_fetch` and `y2_request` | 8 MB. `y2_music_load` has no such limit |
+| Waiting for a server | 8 seconds to connect, 20 seconds without a byte. The two calls can't be stopped by a button meanwhile |
+| A file from `assets`, a picture | 32 MB, 16 million pixels |
+| Leaving after `Y2_END` | 5 seconds |
+| The source, the package in the store | 400 files and 16 MB, 8 MB packed |
+| Kinds of files the store takes | `.c .cc .cpp .h .hpp` and, in `assets`, pictures, sounds, fonts, texts and data. **Others are left out**, so a library with `.inc` files builds for you and not there |
+
+## When something doesn't work
+
+| What you see | Look at |
+|---|---|
+| It works in the simulator and not on the player | A permission missing in `manifest.json`, Wi-Fi off, or a file name in other letter case |
+| A function returns -1 or `NULL` | `perror("…")` right after it. `EACCES`: the permission is missing in `manifest.json`. Wi-Fi that is off looks like a server that doesn't answer |
+| What was changed last is lost after leaving | A page doesn't pass on `Y2_MUST_END`, so the player ended the app after five seconds. Save when something changes, not only at the end |
+| The build has two `main` | Tests lie in the app's folder: [keep them outside](APP-RECIPES.md#logic-you-can-test-without-a-player) |
+| It builds for you and not in the store | A file the store leaves out, or one that isn't pushed |
+| The app is gone with no message | The last lines on `stderr`, see [above](#7-on-a-player) |
 
 ## What doesn't work
 
 - **Text** in Arabic, Hebrew or Indic scripts, and emoji. The built-in letters are Latin, Greek and Cyrillic; Chinese,
   Japanese and Korean need a font in the app.
 - **In the background:** an app ends when you leave it, and Reborn's music stops while it is open.
-- **Bluetooth headphones, FM and writing to the storages.**
+- **Bluetooth headphones, FM, and writing to the storages** outside the app's own music folder.
 - **Python, JavaScript, .NET and Java:** the player has none of them. Rust, Go or Zig can speak the
   [session's protocol](PROGRAMS.md#the-session-socket) themselves, for apps you share on your own; the store builds C and C++.

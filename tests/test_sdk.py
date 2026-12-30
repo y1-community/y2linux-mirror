@@ -65,11 +65,13 @@ class ManifestTest(unittest.TestCase):
     def test_a_good_one_has_no_problem_and_each_mistake_is_named(self):
         self.assertEqual(y2app.manifest_problems(GOOD), [])
         self.assertEqual(y2app.manifest_problems({**GOOD, 'permissions': ['sound', 'files']}), [])
+        self.assertEqual(y2app.manifest_problems({**GOOD, 'api': 4, 'buttons': 'game'}), [])
         for change, word in [({'id': 'Tool'}, '"id"'), ({'id': '../x'}, '"id"'), ({'name': ''}, '"name"'),
-                             ({'api': 4}, '"api"'), ({'api': True}, '"api"'), ({'exec': '../sh'}, '"exec"'), ({'exec': '/bin/sh'}, '"exec"'),
+                             ({'api': 5}, '"api"'), ({'api': True}, '"api"'), ({'exec': '../sh'}, '"exec"'), ({'exec': '/bin/sh'}, '"exec"'),
                              ({'permissions': ['root']}, '"permissions"'), ({'permissions': ['sound', 'sound']}, 'twice'),
                              ({'permissions': [[]]}, '"permissions"'), ({'api': 1, 'permissions': ['sound']}, '"api": 2'),
                              ({'permissions': ['music']}, '"api": 3'),
+                             ({'buttons': 'game'}, '"api": 4'), ({'api': 4, 'buttons': 'all'}, '"buttons"'),
                              ({'role': 'home'}, 'full_access'), ({'power': 'program'}, 'unknown field'), ({'description': 'x' * 201}, '"description"')]:
             said = y2app.manifest_problems({**GOOD, **change})
             self.assertTrue(any(word in text for text in said), (change, said))
@@ -153,6 +155,9 @@ class SimulatorTest(unittest.TestCase):
     def test_a_crash_is_told(self):
         with tempfile.TemporaryDirectory() as work:
             app = y2app.new('Crash', Path(work))
+            # What AI tools read; the app itself is without them.
+            self.assertEqual((app / 'AGENTS.md').read_bytes(), (SDK / 'app-agents.md').read_bytes())
+            self.assertEqual((app / 'CLAUDE.md').read_text(), '@AGENTS.md\n')
             (app / 'main.c').write_text('#include <stdlib.h>\nint main(void) { char *a = malloc(1); return a[atoi("7")]; }\n')
             self.assertRaisesRegex(y2app.Problem, 'stopped with an error', y2app.simulate, app, 'end')
 

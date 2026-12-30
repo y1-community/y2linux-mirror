@@ -4,7 +4,7 @@ Status: **since Beta 10.1** (`"api": 3`). Tested on one player. Music Sync is an
 
 An app can bring music from a server or service onto the player. Reborn needs no change for it: the app loads the files,
 and when it is left they are in the library like any others. This page is for people who want to make such an app. Read
-[Make an app](APP-GUIDE.md) first.
+[Make an app](APP-GUIDE.md) and [What makes a good app](APP-STANDARD.md) first.
 
 ## Start from the example
 
@@ -19,10 +19,14 @@ y2app sim sdk/music-sync                                                 # the a
 
 | File | What it does | For another service |
 |---|---|---|
-| `main.c` | The pages: login, what, where, sync | Change what can be chosen |
-| `server.c` | Login and questions to the server | **Replace it** |
-| `sync.c` | What is wanted, compare, remove, load | The song's fields in `want_song`; the rest can stay |
+| `main.c` | The pages: login, what, where, sync | Name your service in `kind`, and the app in `manifest.json` |
+| `service.h` | What the app needs from a server, in plain structs | Keep it; add a field when your service needs one |
+| `subsonic.c` | Everything about Subsonic: login, lists, songs, addresses | **Write one like it** |
+| `sync.c` | What is wanted, compare, remove, load | Stays as it is |
 | `server.py` | The server to try it with, with bad days | Write the like for your service: it makes testing easy |
+
+**Keep that line.** The pages and the sync see no address and no JSON, so a second service is one more file, and a page to choose it
+([why](APP-STANDARD.md#one-file-for-each-service)).
 
 ## What the player does for you
 
@@ -41,11 +45,14 @@ What it doesn't do: sync in the background. An app works while it is open, also 
 
 ## What makes a good one, and what the store looks for
 
+[The standard for all apps](APP-STANDARD.md) comes first. For a sync app these matter most:
+
 1. **It is for everybody.** No address, account or key of yours in the code. The owner names the server or logs in on the
    player.
 2. **Easy to set up.** Ask for as little as possible: writing with the wheel is slow. Take `192.168.1.20` and find out the
    rest. **Try the login at once**, and say what is wrong in words the owner can act on.
-3. **Keep no password.** Save the token the server gives you. If a service only has passwords, say so on the page.
+3. **Keep no password.** Save the token the server gives you. If a service only has passwords, say so on the page. If it can approve a
+   device with a short code (Jellyfin's Quick Connect, for example), use that: nobody has to write a password with the wheel.
 4. **The owner chooses where to save** (`y2_choose_storage`), with the free space in view, and can change it later.
 5. **Ask before you delete**, with how many and how much. Cancel is the first answer. Delete nothing when a list of the
    server did not come whole: an error must never look like an empty list.

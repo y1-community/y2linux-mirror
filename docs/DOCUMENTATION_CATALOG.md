@@ -31,6 +31,8 @@ Every page of this repository, checked by `python3 tools/development/check-docs.
 | [Headphone output: level, equalizer profiles, DAC filter and measurement](HEADPHONE-OUTPUT.md) | Levels, profiles, filters, safe volume |
 | [Last.fm scrobbling](LASTFM.md) | Scrobbling |
 | [Apps: other programs on your player](APPS.md) | Installing apps, permissions, start screens |
+| [Cartridge: Game Boy games and their controls](CARTRIDGE.md) | Which button does what, leaving a game, why the buttons are as they are |
+| [Battery: what is normal, and what to do about drain](BATTERY.md) | Normal use, fixed causes, testing and reporting drain |
 | [Error reports](ERROR-REPORTS.md) | What a report holds and how to send one |
 | [Recovery and updates: how the Y2 updates itself](RECOVERY-AND-UPDATES.md) | Updates, going back, the recovery image |
 
@@ -52,8 +54,11 @@ Every page of this repository, checked by `python3 tools/development/check-docs.
 | --- | --- |
 | [Developing for Y2Linux](developer/README.md) | The platform's interfaces |
 | [Make an app](developer/APP-GUIDE.md) | From an empty folder to the store |
+| [What makes a good app](developer/APP-STANDARD.md) | The standard for apps in the store: planning, code, AI tools, after release |
+| [Recipes for apps](developer/APP-RECIPES.md) | Tried code for settings, servers, errors, lists and downloads |
 | [Writing a program for Y2Linux](developer/PROGRAMS.md) | Manifest, permissions, isolation, session socket, homes |
 | [Sync apps: music from a server onto the player](developer/SYNC-APPS.md) | Apps that bring music |
+| [English text on the Y2](developer/UI-WRITING.md) | How texts on the player are written |
 
 ## Architecture
 
@@ -126,6 +131,9 @@ Every page of this repository, checked by `python3 tools/development/check-docs.
 
 | Page | What it holds |
 | --- | --- |
+| [Y2Linux 1.0 Beta 10.3: games can use every button](validation/Y2-LINUX-1.0-BETA-10.3.md) | Changes, tests and known issues |
+| [Y2Linux 1.0 Beta 10.2.2: clearer texts on the player](validation/Y2-LINUX-1.0-BETA-10.2.2.md) | Changes, tests and known issues |
+| [Y2Linux 1.0 Beta 10.2.1: fixes for reported problems](validation/Y2-LINUX-1.0-BETA-10.2.1.md) | Changes, tests and known issues |
 | [Y2Linux 1.0 Beta 10.2: a newer base](validation/Y2-LINUX-1.0-BETA-10.2.md) | Changes, tests and known issues |
 | [Y2Linux 1.0 Beta 10.1: apps can bring music onto the player](validation/Y2-LINUX-1.0-BETA-10.1.md) | Changes, tests and known issues |
 | [Y2Linux 1.0 Beta 10: apps, skins, and a new look for finding your way around](validation/Y2-LINUX-1.0-BETA-10.md) | Changes, tests and known issues |

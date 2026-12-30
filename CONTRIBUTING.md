@@ -29,7 +29,7 @@ description to link an approved issue. Typo fixes and other changes of at most 2
 - **Documentation and tests** for what is already there.
 
 **A program of your own needs none of this.** Apps and start screens are installed beside Reborn and live in your own
-repository: [Make an app](docs/developer/APP-GUIDE.md), [submit it to the app store](https://schulzcode.github.io/Y2Reborn/apps/submit.html).
+repository: [What makes a good app](docs/developer/APP-STANDARD.md), [make an app](docs/developer/APP-GUIDE.md), [submit it to the app store](https://schulzcode.github.io/Y2Reborn/apps/submit.html).
 
 ## What is not taken until 1.0
 
@@ -45,7 +45,8 @@ The full list, and why, is the [feature baseline](docs/FEATURE-BASELINE.md). Ide
 
 ## What a pull request needs
 
-- **Passes CI** (formatting, clippy without a warning, the tests, and the platform gate: `tools/development/platform-gate.sh` prints `GATE OK`).
+- **Passes CI** (formatting, clippy without a warning, the tests, and the platform gate: `tools/development/platform-gate.sh` prints `GATE OK`;
+  for the SDK, tools and documentation `tools/development/tool-tests.py` prints `TOOLS OK`).
 - Follows the [coding standard](docs/CODING-STANDARD.md); a new setting follows Reborn's
   [settings map](https://github.com/SchulzCode/Y2Reborn/blob/main/docs/ui/REBORN-SETTINGS-MAP.md).
 - **Tested on a Y2** for anything that touches the hardware, sound, power, radios or storage: which build, what you
