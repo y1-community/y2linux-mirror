@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T21:01:06Z",
+  "generated_at": "2026-12-31T17:01:28Z",
   "source_repo": "schulzcode/y2linux",
   "source_fallback_repo": "",
   "mirror_repo": "y1-community/y2linux-mirror",
@@ -67,6 +67,196 @@
     }
   ],
   "releases": [
+    {
+      "tag": "baseline-369",
+      "title": "Portable Flashing Package: Y2Linux 1.0 Beta 10.4.3",
+      "source_title": "Y2Linux 1.0 Beta 10.4.3",
+      "source_url": "https://github.com/schulzcode/y2linux/releases/tag/baseline-369",
+      "source_fallback_url": "",
+      "published_at": "2026-12-31T16:37:59Z",
+      "prerelease": false,
+      "source_notes": "**Y2Linux 1.0 Beta 10.4.3**: lyrics for songs that bring none.\n\n## What's new\n- **Find Lyrics Online** (Settings \u2192 Music & Storage): turn it on, connect Wi-Fi and open Lyrics (hold Select in Now Playing). If the song has no lyrics of its own, the player looks for them on LRCLIB, a free service without an account. What it finds stays on the player and shows without Wi-Fi next time.\n- **Your choice**: it is off until you turn it on. It sends only the artist, title, album and length of the song you opened Lyrics for.\n- **Wrong words?** Hold Select in Lyrics and choose **Wrong Lyrics**. Lyrics in your own files always come first.\n\n## Known issues\n- Lyrics on LRCLIB are entered by its users: some songs are missing, and some have the wrong words or times.\n- The display fix of Beta 10.4.1 has not been tried by us on a player with the GC9503V display. If yours still stays dark or freezes, please send an error report.\n- Turning on Wi-Fi while music plays over Bluetooth can interrupt the music. If it stays silent, turn Bluetooth off and on. The cause is not known yet.\n- The mixes in For You are new and get better with some weeks of listening.\n- 1440p videos may stutter. Videos up to 1080p play well.\n- Pulling the SD card out in the middle of a sync has not been tried yet: leave the app first.\n- Music stops while an app is open. Apps can't use Bluetooth headphones or FM.\n- Some players use more battery than others while asleep, and some restart or switch off without a trace. Reports from Beta 10.4.2 on should help to find out why.\n- Restore Previous System puts your apps back in their first order.\n- Something wrong? Send an error report (Settings \u2192 System \u2192 Error Reports). **Restore Previous System** (Settings \u2192 System \u2192 About, tap Version seven times, then Diagnostics) takes you back, with your data kept.\n\nMore details in plain words: **[Beta 10.4.3 report](https://github.com/SchulzCode/Y2Linux/blob/main/docs/validation/Y2-LINUX-1.0-BETA-10.4.3.md)**.\n\n<!-- github-only -->\n\n## More known issues\n- The fixes for damaged and slow SD cards from Beta 9.3.73 have not been tried with such cards on a real player yet. If a card behaves worse than before, please send an error report.\n- After another firmware the player can start without Internal Storage (the SD card works). To get it, install the stock firmware, start it once, then install Y2Linux.\n- A player whose Power button reads as pressed stays dark after Power Off but keeps using battery until the button is released or a charger is connected.\n- Why a station's stream pauses a couple of minutes after the screen goes off is not known yet; the player now plays on through those pauses.\n- A speaker that refused the player's volume keeps the player's own volume until it is forgotten and paired again.\n- On a genre's albums the **All Songs** tile in Cover Flow stays a plain colour (it opens the songs, it doesn't play them).\n- A skin that uses the new parts from 9.3.65 is greyed out on older players; update first.\n- A player without Wi-Fi yet can't update over the air: install this release with the Innioasis Updater CE, then copy `system.img` again.\n- On a player from the recent batch with factory data, Wi-Fi and Bluetooth use standard settings rather than the player's own factory calibration for now.\n- If music was paused long enough for Wi-Fi to switch off and you then start it again from the headphones with the screen off, turning the screen on can still cause one short Bluetooth dropout.\n- A car radio that shows its own fixed PIN and can't take one can't pair yet.\n- In some films the sound runs slightly ahead of the picture over time, depending on the file. If you see it, please open an issue and share one such file.\n- How an app sounds, and falling asleep while an app is open, have not been tried by many people yet.\n- In Big Type, Gilded Grove and Lowercase the large list font has no room left for Cyrillic; those rows use Reborn's font for it.\n\n## Already running Y2Linux\nSettings \u2192 System \u2192 Software Update \u2192 **Update Now**. Your music, playlists, settings, Wi-Fi networks and Bluetooth pairings stay. (On Beta 9.2.8 and older: Settings \u2192 About & Updates \u2192 Check for Updates \u2192 **Update Now**.)\n\n## Install with the Innioasis Updater (easiest)\nThe community **Innioasis Updater CE** installs Y2Linux for you, on **Windows, macOS and Linux**. No SP Flash Tool needed.\n\n1. Download Innioasis Updater CE for your computer from [innioasis.app](https://innioasis.app/guide.html#download-updater) and open it.\n2. Choose **Y2**, then **Reborn (Y2Linux)** and the latest release.\n3. Click **Install / Restore**, switch the Y2 off and connect it when the updater asks. Wait until it confirms, then unplug.\n4. Connect the Y2 to the computer and **copy** `system.img` from the Innioasis Y2 firmware package v3.2.0 (or 3.2.8) into the **Firmware** folder on **Internal Storage**. The player takes the Wi-Fi/Bluetooth firmware from it and turns the radios on.\n\nStep-by-step guides for each computer: [Reborn (Y2Linux) install guide](https://innioasis.app/guides/reborn-y2linux-y2.html). The way back to stock is in the updater too: choose **Y2** and **Original Software**.\n\n## Install with SP Flash Tool\nYou need SP Flash Tool v5.2032, a USB cable, **`Y2Linux-1.0.0-beta.10.4.3-first-install.zip`** below and the **Innioasis Y2 firmware package v3.2.0 or 3.2.8** (it is also your way back to stock).\n\n1. Unpack both.\n2. SP Flash Tool \u2192 **Download Only** \u2192 load `MT6582_Android_scatter.txt` **from the Y2Linux zip**. Exactly BOOTIMG, RECOVERY, ANDROID and USRDATA are ticked.\n3. Click Download and connect the switched-off Y2; wait for the green tick.\n4. Unplug and press Power: the player sets up its Internal Storage (a few seconds), then Y2Linux and Reborn start, music works.\n5. Connect the Y2 to the computer and **copy** (don't move) `system.img` from the Innioasis package into the **Firmware** folder on **Internal Storage**. The player takes the Wi-Fi/Bluetooth firmware from it and turns the radios on.\n\nFull guide: [INSTALL](https://github.com/SchulzCode/Y2Linux/blob/main/docs/INSTALL.md) \u00b7 How updates work: [Recovery and updates](https://github.com/SchulzCode/Y2Linux/blob/main/docs/RECOVERY-AND-UPDATES.md) \u00b7 Storage: [Storage](https://github.com/SchulzCode/Y2Linux/blob/main/docs/STORAGE.md) \u00b7 [Videos](https://github.com/SchulzCode/Y2Linux/blob/main/docs/VIDEO.md) \u00b7 [FM radio](https://github.com/SchulzCode/Y2Linux/blob/main/docs/FM-RADIO.md) \u00b7 [Wi-Fi Share](https://github.com/SchulzCode/Y2Linux/blob/main/docs/WIFI-SHARE.md) \u00b7 [Buttons](https://github.com/SchulzCode/Y2Linux/blob/main/docs/BUTTONS.md) \u00b7 [Audiobooks](https://github.com/SchulzCode/Y2Linux/blob/main/docs/AUDIOBOOKS.md) \u00b7 Headphone settings: [Headphone output](https://github.com/SchulzCode/Y2Linux/blob/main/docs/HEADPHONE-OUTPUT.md) \u00b7 [For You](https://github.com/SchulzCode/Y2Linux/blob/main/docs/FOR-YOU.md) \u00b7 [Last.fm](https://github.com/SchulzCode/Y2Linux/blob/main/docs/LASTFM.md) \u00b7 [Error reports](https://github.com/SchulzCode/Y2Linux/blob/main/docs/ERROR-REPORTS.md) \u00b7 [Apps](https://github.com/SchulzCode/Y2Linux/blob/main/docs/APPS.md) and [making one](https://github.com/SchulzCode/Y2Linux/blob/main/docs/developer/APP-GUIDE.md) \u00b7 Skins: [skin guide](https://github.com/SchulzCode/Y2Reborn/blob/main/docs/skins.md) and [skin store](https://github.com/SchulzCode/Y2Reborn/blob/main/docs/SKIN-STORE.md)\n\n## How it was tested\nThe platform gate, all Reborn tests and the release image tests passed. This version itself was not installed on a player. It is Beta 10.4.2 plus the lyrics; both were tried separately on the developer's player (ST7701S display panel) on the same day. Beta 10.4.2 passed the standard test: start, playing, sleep and wake, update check, restart. The lyrics were tried in an earlier test build and found for 12 of 13 real songs. Not tried: a night asleep, battery use, real Bluetooth headphones, and players with the GC9503V display panel.\n\n## Files\n- `Y2Linux-1.0.0-beta.10.4.3-first-install.zip`: images, scatter files and checksums for SP Flash Tool. The data image has no SSH key (developers: `tools/production/first_owner.py`).\n- `manifest.json`, `manifest.sig`, `rootfs.ext4.gz`, `bootimg.img.gz`, `recovery.img.gz`: the signed over-the-air update (Ed25519 key `platform-v1-release-20261015`, sequence 27400).\n- `releases.json`, `releases.sig`: the signed list of releases players read (which release to install, from which tag, and any release that was withdrawn).\n- `Y2Linux-1.0.0-beta.10.4.3-sources-buildroot-legal-info.tar` (licences, manifests, this project's packages) and the third-party, toolchain and Linux sources linked below: corresponding sources. Our own code: Y2Linux and Y2Reborn at tag `baseline-369`. The video chip is driven by this project's own driver; no MediaTek video code is on the player. The speaker amplifier driver is Chris Hendrickson's GPL-2.0 AW87559 driver. The headphone profiles are AutoEq results (MIT, Jaakko Pasanen); their licence ships with them. The emoji and symbol fonts are Noto fonts under the SIL Open Font License 1.1.\n- `Y2Linux-build-packages-\u2026.tar`: the locked Alpine Linux build tools, for people who build Y2Linux themselves (`tools/build/prepare.py` fetches it when needed). Nothing in it is on the player.\n- `SHA256SUMS` for the attached files.\n\n<!-- /github-only -->\n",
+      "assets": [
+        {
+          "name": "Y2Linux-1.0.0-beta.10.4.3-first-install-windows.zip",
+          "source_asset": "Y2Linux-1.0.0-beta.10.4.3-first-install.zip",
+          "platform": "windows",
+          "model": "Y2",
+          "type": "Stock",
+          "size": 264023797,
+          "sha256": "2a7c0e5eedfed399f1b6b6ffe427fb9e714f5c26904e168961896f0e9902cb6f",
+          "url": "https://github.com/y1-community/y2linux-mirror/releases/download/baseline-369/Y2Linux-1.0.0-beta.10.4.3-first-install-windows.zip",
+          "fallback_url": "https://github.com/ryan-specter/y2linux-mirror/releases/download/baseline-369/Y2Linux-1.0.0-beta.10.4.3-first-install-windows.zip"
+        },
+        {
+          "name": "Y2Linux-1.0.0-beta.10.4.3-first-install-windows-legacy.zip",
+          "source_asset": "Y2Linux-1.0.0-beta.10.4.3-first-install.zip",
+          "platform": "windows-legacy",
+          "model": "Y2",
+          "type": "Stock",
+          "size": 149116855,
+          "sha256": "984d17cd712cb2249723a7bd549ed7b28a38a807b3aa75b81686063041205b74",
+          "url": "https://github.com/y1-community/y2linux-mirror/releases/download/baseline-369/Y2Linux-1.0.0-beta.10.4.3-first-install-windows-legacy.zip",
+          "fallback_url": "https://github.com/ryan-specter/y2linux-mirror/releases/download/baseline-369/Y2Linux-1.0.0-beta.10.4.3-first-install-windows-legacy.zip"
+        },
+        {
+          "name": "Y2Linux-1.0.0-beta.10.4.3-first-install-linux.zip",
+          "source_asset": "Y2Linux-1.0.0-beta.10.4.3-first-install.zip",
+          "platform": "linux",
+          "model": "Y2",
+          "type": "Stock",
+          "size": 375961082,
+          "sha256": "01589ac90fa5f85549e162bb5e29ccd6b368e583657e3d40f17bc4db20966910",
+          "url": "https://github.com/y1-community/y2linux-mirror/releases/download/baseline-369/Y2Linux-1.0.0-beta.10.4.3-first-install-linux.zip",
+          "fallback_url": "https://github.com/ryan-specter/y2linux-mirror/releases/download/baseline-369/Y2Linux-1.0.0-beta.10.4.3-first-install-linux.zip"
+        },
+        {
+          "name": "Y2Linux-1.0.0-beta.10.4.3-first-install-linux-arm64.zip",
+          "source_asset": "Y2Linux-1.0.0-beta.10.4.3-first-install.zip",
+          "platform": "linux-arm64",
+          "model": "Y2",
+          "type": "Stock",
+          "size": 200864152,
+          "sha256": "f6426795d94bf2c08e1bd8e1c98bd81dcd1aa0f8583c5218e6a7fdfbca9dda73",
+          "url": "https://github.com/y1-community/y2linux-mirror/releases/download/baseline-369/Y2Linux-1.0.0-beta.10.4.3-first-install-linux-arm64.zip",
+          "fallback_url": "https://github.com/ryan-specter/y2linux-mirror/releases/download/baseline-369/Y2Linux-1.0.0-beta.10.4.3-first-install-linux-arm64.zip"
+        },
+        {
+          "name": "Y2Linux-1.0.0-beta.10.4.3-first-install-linux-legacy.zip",
+          "source_asset": "Y2Linux-1.0.0-beta.10.4.3-first-install.zip",
+          "platform": "linux-legacy",
+          "model": "Y2",
+          "type": "Stock",
+          "size": 147531181,
+          "sha256": "43e86348e177e4bad0d9299f39c28b08ff8cd9ff430f985ad36b918e1a212449",
+          "url": "https://github.com/y1-community/y2linux-mirror/releases/download/baseline-369/Y2Linux-1.0.0-beta.10.4.3-first-install-linux-legacy.zip",
+          "fallback_url": "https://github.com/ryan-specter/y2linux-mirror/releases/download/baseline-369/Y2Linux-1.0.0-beta.10.4.3-first-install-linux-legacy.zip"
+        },
+        {
+          "name": "Y2Linux-1.0.0-beta.10.4.3-first-install-macos.zip",
+          "source_asset": "Y2Linux-1.0.0-beta.10.4.3-first-install.zip",
+          "platform": "macos",
+          "model": "Y2",
+          "type": "Stock",
+          "size": 183533793,
+          "sha256": "3e939ef60c4c881826c2400b0ba6047181e244ad337f205712d3205257b7739f",
+          "url": "https://github.com/y1-community/y2linux-mirror/releases/download/baseline-369/Y2Linux-1.0.0-beta.10.4.3-first-install-macos.zip",
+          "fallback_url": "https://github.com/ryan-specter/y2linux-mirror/releases/download/baseline-369/Y2Linux-1.0.0-beta.10.4.3-first-install-macos.zip"
+        }
+      ],
+      "original_assets": [
+        "bootimg.img.gz",
+        "linux-6.18.71.tar.xz",
+        "manifest.json",
+        "manifest.sig",
+        "recovery.img.gz",
+        "releases.json",
+        "releases.sig",
+        "rootfs.ext4.gz",
+        "SHA256SUMS",
+        "Y2Linux-1.0.0-beta.10.4.3-first-install.zip",
+        "Y2Linux-1.0.0-beta.10.4.3-sources-buildroot-legal-info.tar",
+        "Y2Linux-build-packages-34df853b6e61.tar",
+        "Y2Linux-sources-third-party-c635a6002fdb.tar",
+        "Y2Linux-sources-toolchain-15e882cc9f81.tar"
+      ],
+      "stats_url": "https://github.com/y1-community/y2linux-mirror/releases/download/baseline-369/stats.txt"
+    },
+    {
+      "tag": "baseline-368",
+      "title": "Portable Flashing Package: Y2Linux 1.0 Beta 10.4.2",
+      "source_title": "Y2Linux 1.0 Beta 10.4.2",
+      "source_url": "https://github.com/schulzcode/y2linux/releases/tag/baseline-368",
+      "source_fallback_url": "",
+      "published_at": "2026-12-31T16:07:27Z",
+      "prerelease": false,
+      "source_notes": "**Y2Linux 1.0 Beta 10.4.2**: error reports that say more, so faults are found sooner.\n\n## What's new\n- **Send Report Now** (Settings \u2192 System \u2192 Error Reports) first asks what went wrong. Afterwards it shows a short code: put it into your issue on GitHub, and your report is found at once.\n- **Mark a Problem**: put it on any button in Settings \u2192 Buttons & Wheel \u2192 Buttons. Press it the moment something goes wrong, and the next report shows what happened around it.\n- **Weekly Summary** (Settings \u2192 System \u2192 Error Reports): once a week it sends a few numbers, such as hours of use and battery. It is off until you turn it on, and can only be on with error reports.\n- **More in every report**: what happened before a crash, breaks in the sound, failed starts, Bluetooth, Wi-Fi, updates and SD cards. Names of songs, headphones and networks stay out, as before.\n\n## Fixed\n- **Missing error reports**: some faults never became a report, and a report that could not be made at once was lost. It is tried again now.\n\n## Known issues\n- The display fix of Beta 10.4.1 has not been tried by us on a player with the GC9503V display. If yours still stays dark or freezes, please send an error report.\n- Turning on Wi-Fi while music plays over Bluetooth can interrupt the music. If it stays silent, turn Bluetooth off and on. The cause is not known yet.\n- The mixes in For You are new and get better with some weeks of listening.\n- 1440p videos may stutter. Videos up to 1080p play well.\n- Pulling the SD card out in the middle of a sync has not been tried yet: leave the app first.\n- Music stops while an app is open. Apps can't use Bluetooth headphones or FM.\n- Some players use more battery than others while asleep, and some restart or switch off without a trace. Reports from this version should help to find out why.\n- Restore Previous System puts your apps back in their first order.\n- Something wrong? Send an error report (Settings \u2192 System \u2192 Error Reports). **Restore Previous System** (Settings \u2192 System \u2192 About, tap Version seven times, then Diagnostics) takes you back, with your data kept.\n\nMore details in plain words: **[Beta 10.4.2 report](https://github.com/SchulzCode/Y2Linux/blob/main/docs/validation/Y2-LINUX-1.0-BETA-10.4.2.md)**.\n\n<!-- github-only -->\n\n## More known issues\n- The fixes for damaged and slow SD cards from Beta 9.3.73 have not been tried with such cards on a real player yet. If a card behaves worse than before, please send an error report.\n- After another firmware the player can start without Internal Storage (the SD card works). To get it, install the stock firmware, start it once, then install Y2Linux.\n- A player whose Power button reads as pressed stays dark after Power Off but keeps using battery until the button is released or a charger is connected.\n- Why a station's stream pauses a couple of minutes after the screen goes off is not known yet; the player now plays on through those pauses.\n- A speaker that refused the player's volume keeps the player's own volume until it is forgotten and paired again.\n- On a genre's albums the **All Songs** tile in Cover Flow stays a plain colour (it opens the songs, it doesn't play them).\n- A skin that uses the new parts from 9.3.65 is greyed out on older players; update first.\n- A player without Wi-Fi yet can't update over the air: install this release with the Innioasis Updater CE, then copy `system.img` again.\n- On a player from the recent batch with factory data, Wi-Fi and Bluetooth use standard settings rather than the player's own factory calibration for now.\n- If music was paused long enough for Wi-Fi to switch off and you then start it again from the headphones with the screen off, turning the screen on can still cause one short Bluetooth dropout.\n- A car radio that shows its own fixed PIN and can't take one can't pair yet.\n- In some films the sound runs slightly ahead of the picture over time, depending on the file. If you see it, please open an issue and share one such file.\n- How an app sounds, and falling asleep while an app is open, have not been tried by many people yet.\n- In Big Type, Gilded Grove and Lowercase the large list font has no room left for Cyrillic; those rows use Reborn's font for it.\n\n## Already running Y2Linux\nSettings \u2192 System \u2192 Software Update \u2192 **Update Now**. Your music, playlists, settings, Wi-Fi networks and Bluetooth pairings stay. (On Beta 9.2.8 and older: Settings \u2192 About & Updates \u2192 Check for Updates \u2192 **Update Now**.)\n\n## Install with the Innioasis Updater (easiest)\nThe community **Innioasis Updater CE** installs Y2Linux for you, on **Windows, macOS and Linux**. No SP Flash Tool needed.\n\n1. Download Innioasis Updater CE for your computer from [innioasis.app](https://innioasis.app/guide.html#download-updater) and open it.\n2. Choose **Y2**, then **Reborn (Y2Linux)** and the latest release.\n3. Click **Install / Restore**, switch the Y2 off and connect it when the updater asks. Wait until it confirms, then unplug.\n4. Connect the Y2 to the computer and **copy** `system.img` from the Innioasis Y2 firmware package v3.2.0 (or 3.2.8) into the **Firmware** folder on **Internal Storage**. The player takes the Wi-Fi/Bluetooth firmware from it and turns the radios on.\n\nStep-by-step guides for each computer: [Reborn (Y2Linux) install guide](https://innioasis.app/guides/reborn-y2linux-y2.html). The way back to stock is in the updater too: choose **Y2** and **Original Software**.\n\n## Install with SP Flash Tool\nYou need SP Flash Tool v5.2032, a USB cable, **`Y2Linux-1.0.0-beta.10.4.2-first-install.zip`** below and the **Innioasis Y2 firmware package v3.2.0 or 3.2.8** (it is also your way back to stock).\n\n1. Unpack both.\n2. SP Flash Tool \u2192 **Download Only** \u2192 load `MT6582_Android_scatter.txt` **from the Y2Linux zip**. Exactly BOOTIMG, RECOVERY, ANDROID and USRDATA are ticked.\n3. Click Download and connect the switched-off Y2; wait for the green tick.\n4. Unplug and press Power: the player sets up its Internal Storage (a few seconds), then Y2Linux and Reborn start, music works.\n5. Connect the Y2 to the computer and **copy** (don't move) `system.img` from the Innioasis package into the **Firmware** folder on **Internal Storage**. The player takes the Wi-Fi/Bluetooth firmware from it and turns the radios on.\n\nFull guide: [INSTALL](https://github.com/SchulzCode/Y2Linux/blob/main/docs/INSTALL.md) \u00b7 How updates work: [Recovery and updates](https://github.com/SchulzCode/Y2Linux/blob/main/docs/RECOVERY-AND-UPDATES.md) \u00b7 Storage: [Storage](https://github.com/SchulzCode/Y2Linux/blob/main/docs/STORAGE.md) \u00b7 [Videos](https://github.com/SchulzCode/Y2Linux/blob/main/docs/VIDEO.md) \u00b7 [FM radio](https://github.com/SchulzCode/Y2Linux/blob/main/docs/FM-RADIO.md) \u00b7 [Wi-Fi Share](https://github.com/SchulzCode/Y2Linux/blob/main/docs/WIFI-SHARE.md) \u00b7 [Buttons](https://github.com/SchulzCode/Y2Linux/blob/main/docs/BUTTONS.md) \u00b7 [Audiobooks](https://github.com/SchulzCode/Y2Linux/blob/main/docs/AUDIOBOOKS.md) \u00b7 Headphone settings: [Headphone output](https://github.com/SchulzCode/Y2Linux/blob/main/docs/HEADPHONE-OUTPUT.md) \u00b7 [For You](https://github.com/SchulzCode/Y2Linux/blob/main/docs/FOR-YOU.md) \u00b7 [Last.fm](https://github.com/SchulzCode/Y2Linux/blob/main/docs/LASTFM.md) \u00b7 [Error reports](https://github.com/SchulzCode/Y2Linux/blob/main/docs/ERROR-REPORTS.md) \u00b7 [Apps](https://github.com/SchulzCode/Y2Linux/blob/main/docs/APPS.md) and [making one](https://github.com/SchulzCode/Y2Linux/blob/main/docs/developer/APP-GUIDE.md) \u00b7 Skins: [skin guide](https://github.com/SchulzCode/Y2Reborn/blob/main/docs/skins.md) and [skin store](https://github.com/SchulzCode/Y2Reborn/blob/main/docs/SKIN-STORE.md)\n\n## How it was tested\nThe platform gate, all Reborn tests and the release image tests passed. The build was installed as an update on the developer's player (ST7701S display panel) and passed the standard test: start, playing, sleep and wake, update check, restart. A forced restart without warning left its full log behind, and the player reported it by itself (tried on a build that differs only in which log files a report takes along). It slept five minutes without waking. Not tried: a night asleep, battery use, breaks in the sound with real Bluetooth headphones, Mark a Problem and the Weekly Summary on a player, and players with the GC9503V display panel.\n\n## Files\n- `Y2Linux-1.0.0-beta.10.4.2-first-install.zip`: images, scatter files and checksums for SP Flash Tool. The data image has no SSH key (developers: `tools/production/first_owner.py`).\n- `manifest.json`, `manifest.sig`, `rootfs.ext4.gz`, `bootimg.img.gz`, `recovery.img.gz`: the signed over-the-air update (Ed25519 key `platform-v1-release-20261015`, sequence 27300).\n- `releases.json`, `releases.sig`: the signed list of releases players read (which release to install, from which tag, and any release that was withdrawn).\n- `Y2Linux-1.0.0-beta.10.4.2-sources-buildroot-legal-info.tar` (licences, manifests, this project's packages) and the third-party, toolchain and Linux sources linked below: corresponding sources. Our own code: Y2Linux and Y2Reborn at tag `baseline-368`. The video chip is driven by this project's own driver; no MediaTek video code is on the player. The speaker amplifier driver is Chris Hendrickson's GPL-2.0 AW87559 driver. The headphone profiles are AutoEq results (MIT, Jaakko Pasanen); their licence ships with them. The emoji and symbol fonts are Noto fonts under the SIL Open Font License 1.1.\n- `Y2Linux-build-packages-\u2026.tar`: the locked Alpine Linux build tools, for people who build Y2Linux themselves (`tools/build/prepare.py` fetches it when needed). Nothing in it is on the player.\n- `SHA256SUMS` for the attached files.\n\n<!-- /github-only -->\n",
+      "assets": [
+        {
+          "name": "Y2Linux-1.0.0-beta.10.4.2-first-install-windows.zip",
+          "source_asset": "Y2Linux-1.0.0-beta.10.4.2-first-install.zip",
+          "platform": "windows",
+          "model": "Y2",
+          "type": "Stock",
+          "size": 264007485,
+          "sha256": "14762ff9dfe78f483c8b69e1df1a544b9ceb1abd922a880c3b23a71a76237612",
+          "url": "https://github.com/y1-community/y2linux-mirror/releases/download/baseline-368/Y2Linux-1.0.0-beta.10.4.2-first-install-windows.zip",
+          "fallback_url": "https://github.com/ryan-specter/y2linux-mirror/releases/download/baseline-368/Y2Linux-1.0.0-beta.10.4.2-first-install-windows.zip"
+        },
+        {
+          "name": "Y2Linux-1.0.0-beta.10.4.2-first-install-windows-legacy.zip",
+          "source_asset": "Y2Linux-1.0.0-beta.10.4.2-first-install.zip",
+          "platform": "windows-legacy",
+          "model": "Y2",
+          "type": "Stock",
+          "size": 149100541,
+          "sha256": "5aed642faba78478c84a70fd8742af4312927323eabf6e0105134a7cd7fa2dce",
+          "url": "https://github.com/y1-community/y2linux-mirror/releases/download/baseline-368/Y2Linux-1.0.0-beta.10.4.2-first-install-windows-legacy.zip",
+          "fallback_url": "https://github.com/ryan-specter/y2linux-mirror/releases/download/baseline-368/Y2Linux-1.0.0-beta.10.4.2-first-install-windows-legacy.zip"
+        },
+        {
+          "name": "Y2Linux-1.0.0-beta.10.4.2-first-install-linux.zip",
+          "source_asset": "Y2Linux-1.0.0-beta.10.4.2-first-install.zip",
+          "platform": "linux",
+          "model": "Y2",
+          "type": "Stock",
+          "size": 375944770,
+          "sha256": "7c2e93c188874d8401d4175d91fc20a58c126e4d4cde3d78fb2d189dede69f77",
+          "url": "https://github.com/y1-community/y2linux-mirror/releases/download/baseline-368/Y2Linux-1.0.0-beta.10.4.2-first-install-linux.zip",
+          "fallback_url": "https://github.com/ryan-specter/y2linux-mirror/releases/download/baseline-368/Y2Linux-1.0.0-beta.10.4.2-first-install-linux.zip"
+        },
+        {
+          "name": "Y2Linux-1.0.0-beta.10.4.2-first-install-linux-arm64.zip",
+          "source_asset": "Y2Linux-1.0.0-beta.10.4.2-first-install.zip",
+          "platform": "linux-arm64",
+          "model": "Y2",
+          "type": "Stock",
+          "size": 200847840,
+          "sha256": "53e535b4e8ab69c0d4f2e8d75a8666abb68e9230b8b1be72015ee5319f9d38ac",
+          "url": "https://github.com/y1-community/y2linux-mirror/releases/download/baseline-368/Y2Linux-1.0.0-beta.10.4.2-first-install-linux-arm64.zip",
+          "fallback_url": "https://github.com/ryan-specter/y2linux-mirror/releases/download/baseline-368/Y2Linux-1.0.0-beta.10.4.2-first-install-linux-arm64.zip"
+        },
+        {
+          "name": "Y2Linux-1.0.0-beta.10.4.2-first-install-linux-legacy.zip",
+          "source_asset": "Y2Linux-1.0.0-beta.10.4.2-first-install.zip",
+          "platform": "linux-legacy",
+          "model": "Y2",
+          "type": "Stock",
+          "size": 147514869,
+          "sha256": "9354198a6976bc2e2179a860070782bb78fc334c909d4a4e6e38918636bc76b3",
+          "url": "https://github.com/y1-community/y2linux-mirror/releases/download/baseline-368/Y2Linux-1.0.0-beta.10.4.2-first-install-linux-legacy.zip",
+          "fallback_url": "https://github.com/ryan-specter/y2linux-mirror/releases/download/baseline-368/Y2Linux-1.0.0-beta.10.4.2-first-install-linux-legacy.zip"
+        },
+        {
+          "name": "Y2Linux-1.0.0-beta.10.4.2-first-install-macos.zip",
+          "source_asset": "Y2Linux-1.0.0-beta.10.4.2-first-install.zip",
+          "platform": "macos",
+          "model": "Y2",
+          "type": "Stock",
+          "size": 183517481,
+          "sha256": "b25cf40f9d9bfa86ce45a27748002a4f4059ef6d56b9bdbe187fa247a0cc17a2",
+          "url": "https://github.com/y1-community/y2linux-mirror/releases/download/baseline-368/Y2Linux-1.0.0-beta.10.4.2-first-install-macos.zip",
+          "fallback_url": "https://github.com/ryan-specter/y2linux-mirror/releases/download/baseline-368/Y2Linux-1.0.0-beta.10.4.2-first-install-macos.zip"
+        }
+      ],
+      "original_assets": [
+        "bootimg.img.gz",
+        "linux-6.18.71.tar.xz",
+        "manifest.json",
+        "manifest.sig",
+        "recovery.img.gz",
+        "releases.json",
+        "releases.sig",
+        "rootfs.ext4.gz",
+        "SHA256SUMS",
+        "Y2Linux-1.0.0-beta.10.4.2-first-install.zip",
+        "Y2Linux-1.0.0-beta.10.4.2-sources-buildroot-legal-info.tar",
+        "Y2Linux-build-packages-34df853b6e61.tar",
+        "Y2Linux-sources-third-party-c635a6002fdb.tar",
+        "Y2Linux-sources-toolchain-15e882cc9f81.tar"
+      ],
+      "stats_url": "https://github.com/y1-community/y2linux-mirror/releases/download/baseline-368/stats.txt"
+    },
     {
       "tag": "baseline-363",
       "title": "Portable Flashing Package: Y2Linux 1.0 Beta 10.4",
