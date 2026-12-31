@@ -35,6 +35,7 @@ Every page of this repository, checked by `python3 tools/development/check-docs.
 | [Cartridge: Game Boy games and their controls](CARTRIDGE.md) | Which button does what, leaving a game, why the buttons are as they are |
 | [Battery: what is normal, and what to do about drain](BATTERY.md) | Normal use, fixed causes, testing and reporting drain |
 | [Error reports](ERROR-REPORTS.md) | What a report holds and how to send one |
+| [Logging standard](LOGGING.md) | What every service writes down, and the rules |
 | [Recovery and updates: how the Y2 updates itself](RECOVERY-AND-UPDATES.md) | Updates, going back, the recovery image |
 
 ## Building and contributing
@@ -132,6 +133,9 @@ Every page of this repository, checked by `python3 tools/development/check-docs.
 
 | Page | What it holds |
 | --- | --- |
+| [Y2Linux 1.0 Beta 10.4.3: lyrics from online](validation/Y2-LINUX-1.0-BETA-10.4.3.md) | Changes, tests and known issues |
+| [Y2Linux 1.0 Beta 10.4.2: error reports that say more](validation/Y2-LINUX-1.0-BETA-10.4.2.md) | Changes, tests and known issues |
+| [Y2Linux 1.0 Beta 10.4.1: the display starts reliably](validation/Y2-LINUX-1.0-BETA-10.4.1.md) | Changes, tests and known issues |
 | [Y2Linux 1.0 Beta 10.4: mixes from your own music](validation/Y2-LINUX-1.0-BETA-10.4.md) | Changes, tests and known issues |
 | [Y2Linux 1.0 Beta 10.3.2: a fix for copying folders from a computer](validation/Y2-LINUX-1.0-BETA-10.3.2.md) | Changes, tests and known issues |
 | [Y2Linux 1.0 Beta 10.3.1: the same settings everywhere, a gallery for new skins](validation/Y2-LINUX-1.0-BETA-10.3.1.md) | Changes, tests and known issues |
