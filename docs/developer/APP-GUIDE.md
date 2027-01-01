@@ -168,6 +168,11 @@ as a picture takes longer than the piece. Don't count the time of a sound in a `
 **A game's round.** Take all events that wait, then move the game on, whatever came: a wheel turned fast sends so many that
 a game which moves on only at `Y2_NOTHING` stands still. Pause when the screen goes dark.
 
+**The screen** goes dark after the time in Settings → Display & Battery → Screen Off After without a button or the wheel. For something that is
+watched, call `y2_keep_lit(p, true)` when it starts and `false` when it pauses or ends. Power still darkens the screen, and on a low
+battery, or after three hours without a button, the player lets go by itself. Before 1.0 Beta 10.6 it has no effect, and every app's screen
+goes dark after a minute.
+
 ```c
 for (;;) {
     y2_event e = y2_wait(p, paused ? -1 : 10);
@@ -266,8 +271,9 @@ If it ends by itself, the last lines it wrote to `stderr` are on the player in
 `build/sim/files` unless you say otherwise, and `--card full`, `missing` or `damaged` shows how it does without a good card.
 `--battery 12` is an almost empty battery, `12+` one that charges.
 
-An app with `listening` gets a made-up history, the same each time and ending yesterday. Try `--listening empty` (a new player) and
-`--listening none` as well, or give it a file in [the player's format](PROGRAMS.md#what-was-played).
+An app with `listening` gets a made-up history, the same each time and ending yesterday. Its songs have paths but no files, so
+`y2_open_file()` fails for them, as with a card that was taken out. Try `--listening empty` (a new player) and `--listening none` as
+well, or give it a file in [the player's format](PROGRAMS.md#what-was-played).
 
 ## 9. Pictures without a window
 
