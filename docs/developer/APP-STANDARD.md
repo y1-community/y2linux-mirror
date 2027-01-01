@@ -56,11 +56,12 @@ server. Ten minutes here can save you weeks:
 
 ## 3. At home on the player
 
-- **Use the SDK's pages** (`y2_menu`, `y2_message`, `y2_confirm`, `y2_enter_text`, `y2_choose_storage`, `y2_working`). People know
+- **Use the SDK's pages** (`y2_menu`, `y2_message`, `y2_confirm`, `y2_question`, `y2_enter_text`, `y2_choose_storage`, `y2_working`). People know
   them, and they get better with the SDK. Draw your own only for what they can't show. If one lacks something,
   [tell us](https://github.com/SchulzCode/Y2Linux/issues/new/choose) instead of copying it.
 - **Buttons mean what they mean everywhere:** the wheel moves, Select opens, Back goes one page back.
-- **Leave playing to Reborn.** An app that brings music puts it into the library with the `music` permission. A second player
+- **Leave playing to Reborn.** An app that brings music or videos puts them into the library with the `music` or
+  `video` permission. A second player
   is a lot of code, uses more battery and can't use Bluetooth headphones.
 - **Only the permissions you use.** `files` to read one setup file is too much: ask on the player instead.
 - **Ask before deleting,** and let Back stop anything that takes longer than a second.
