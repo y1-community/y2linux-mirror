@@ -15,6 +15,7 @@ struct y2_program {
 extern volatile int y2i_ended;                         /* the app has to end */
 extern const char *const y2i_sound_device;
 int y2i_storage(y2_program *, const char *name);       /* a descriptor of a file or folder */
+int y2i_listening(y2_program *);                       /* a descriptor of the history's copy */
 int y2i_volume(y2_program *, int steps);
 int y2i_output(y2_program *);                          /* output on: 1 headphones, 2 speaker, or -1 */
 void y2i_output_off(y2_program *);
@@ -26,6 +27,10 @@ int y2i_music_piece(void *file, const void *data, size_t size);
 int y2i_music_end(void *file, bool keep);              /* frees `file` */
 int y2i_music_list(y2_program *, const char *storage); /* a descriptor with {"file":…,"size":…} lines, {"ok":true} last */
 int y2i_music_remove(y2_program *, const char *path);
+/* Whom y2_ask_nearby() asks: all, or in the simulator's tests one address. */
+struct sockaddr_in;
+void y2i_nearby(struct sockaddr_in *to);
+void y2i_phone_address(const char *address);            /* the simulator tells it, for tests */
 int y2i_music_errno(const char *reason);               /* the session's word for it */
 
 /* An answer of the web, given on as it comes. */

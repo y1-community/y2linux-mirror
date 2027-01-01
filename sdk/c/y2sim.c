@@ -8,6 +8,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
+#include <netinet/in.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -68,6 +69,14 @@ int y2i_storage(y2_program *p, const char *name) {
     size_t length = strlen(base);
     if (strncmp(real, base, length) || (real[length] && real[length] != '/')) { errno = ENOENT; return -1; }
     return open(real, O_RDONLY | O_CLOEXEC | O_NONBLOCK);
+}
+
+int y2i_listening(y2_program *p) {
+    (void)p;
+    const char *file = getenv("Y2_SIM_LISTENING");
+    if (!may("listening")) return -1;
+    if (!file) { errno = ENOENT; return -1; }
+    return open(file, O_RDONLY | O_CLOEXEC);
 }
 
 /* ---- Music: DIR/internal and DIR/sd as the player's storages, with "App Music/<id>" in each ---- */
@@ -437,4 +446,12 @@ y2_event y2_wait(y2_program *p, int ms) {
         struct timespec nap = {.tv_nsec = (left < 1 ? 1 : left) * 1000000};
         nanosleep(&nap, NULL);
     }
+}
+void y2i_phone_address(const char *address) { fprintf(stderr, "simulator: on the phone: %s\n", address); }
+/* Tests must not reach the real servers of the house: Y2_SIM_NEARBY is the one port of this PC that is asked; 0: nobody. */
+void y2i_nearby(struct sockaddr_in *to) {
+    const char *port = getenv("Y2_SIM_NEARBY");
+    if (!port && !getenv("Y2_SIM_SCRIPT")) return;
+    to->sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    to->sin_port = htons((uint16_t)(port ? atoi(port) : 0));
 }

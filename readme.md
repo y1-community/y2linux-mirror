@@ -12,7 +12,16 @@ You can install games and tools from the app store or use the included SDK to wr
 **[Installation guide](docs/INSTALL.md)** · **[Known issues](#known-issues)** ·
 **[Explore Reborn](https://schulzcode.github.io/Y2Reborn/)** · **[Make an app](#make-an-app)**
 
-**[1.0 Beta 10.4.5](docs/validation/Y2-LINUX-1.0-BETA-10.4.5.md)** (31 December 2026) has a new Lyrics page:
+**[1.0 Beta 10.4.10](docs/validation/Y2-LINUX-1.0-BETA-10.4.10.md)** (1 January 2027) keeps Bluetooth music
+playing while Wi-Fi turns on.
+
+[Beta 10.4.7](docs/validation/Y2-LINUX-1.0-BETA-10.4.7.md) brought search,
+categories and pictures to Get Apps.
+
+[Beta 10.4.6](docs/validation/Y2-LINUX-1.0-BETA-10.4.6.md) finds covers the same way for
+music, audiobooks, podcasts and videos.
+
+[Beta 10.4.5](docs/validation/Y2-LINUX-1.0-BETA-10.4.5.md) has a new Lyrics page:
 pick a line with the wheel and press Select to play from it.
 
 [Beta 10.4.4](docs/validation/Y2-LINUX-1.0-BETA-10.4.4.md) fixes Recently Added, the switch for
@@ -45,7 +54,7 @@ the player. The Game Boy app Cartridge 2 needs it: [see its controls](docs/CARTR
 
 [Beta 10.1](docs/validation/Y2-LINUX-1.0-BETA-10.1.md) lets apps add music
 to your library with your permission. Developers can try the [Music Sync example](sdk/music-sync)
-with a server such as Navidrome. There’s no sync app in the store yet.
+with a server such as Navidrome. [Media Sync](docs/APPS.md#media-sync), for Jellyfin and Navidrome, is in the store.
 
 [Beta 10](docs/validation/Y2-LINUX-1.0-BETA-10.md) introduced the app drawer, skin gallery and two-pane
 Settings menu. Videos, audiobooks and podcasts now share the same browsing controls.
@@ -254,17 +263,17 @@ See the [developer guide](docs/developer/README.md) for system interfaces and th
 [coding standard](docs/CODING-STANDARD.md) and check that `tools/development/platform-gate.sh` prints
 `GATE OK` before committing.
 
-| Component | 1.0 Beta 10.4.5 (Baseline 372) |
+| Component | 1.0 Beta 10.4.10 (Baseline 379) |
 | --- | --- |
-| Tag in both repositories | `baseline-372` (previously `baseline-371`) |
-| Release and kernel | `1.0.0-beta.10.4.5` and `6.18.71-y2linux-1.0.0-beta.10.4.5` (Linux 6.18 LTS) |
-| Root filesystem | `2026.08-platform-v1.392` (Buildroot 2026.08.3) |
+| Tag in both repositories | `baseline-379` (previously `baseline-376`) |
+| Release and kernel | `1.0.0-beta.10.4.10` and `6.18.71-y2linux-1.0.0-beta.10.4.10` (Linux 6.18 LTS) |
+| Root filesystem | `2026.08-platform-v1.399` (Buildroot 2026.08.3) |
 | Platform | `y2-platform` (Rust 1.99) provides power, wireless, storage, USB, update, app and reporting services. No Python runtime on the Y2. |
-| Program interface | 3, with support for interface 2 apps |
-| Player | Y2Reborn 1.0.0-beta.10.4.5 (Rust 1.99, OpenGL ES on Mali-400 via DRM and Lima, FFmpeg, SQLite) |
+| Program interface | 5, with support for apps from interface 2 on |
+| Player | Y2Reborn 1.0.0-beta.10.4.10 (Rust 1.99, OpenGL ES on Mali-400 via DRM and Lima, FFmpeg, SQLite) |
 | Bluetooth audio | SBC, AAC (fdk-aac-free) and LDAC |
 | Toolchain and libraries | GCC 15.3, glibc 2.44, Mesa 26.2.8, FFmpeg 9.0.3, BlueZ 5.88, OpenSSL 4.0.4 |
-| Image sources | Y2Linux `2d37feeb` and Y2Reborn `52df1b66` ([Beta 10.4.5 report](docs/validation/Y2-LINUX-1.0-BETA-10.4.5.md)) |
+| Image sources | Y2Linux `c5446181` and Y2Reborn `fd27f81a` ([Beta 10.4.10 report](docs/validation/Y2-LINUX-1.0-BETA-10.4.10.md)) |
 
 | Path | Contents |
 | --- | --- |

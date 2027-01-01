@@ -7,6 +7,7 @@
 #include <drm/drm_mode.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <netinet/in.h>
 #include <linux/input.h>
 #include <poll.h>
 #include <signal.h>
@@ -102,6 +103,13 @@ int y2i_storage(y2_program *p, const char *name) {
     char question[4096], answer[256];
     if (write_question(question, sizeof(question), "file", name, -1)) return -1;
     int fd = ask(question, answer, sizeof(answer));
+    if (fd < 0) errno = strstr(answer, "not_allowed") ? EACCES : strstr(answer, "busy") ? EAGAIN : ENOENT;
+    return fd;
+}
+int y2i_listening(y2_program *p) {
+    (void)p;
+    char answer[256];
+    int fd = ask("{\"op\":\"listening\"}\n", answer, sizeof(answer));
     if (fd < 0) errno = strstr(answer, "not_allowed") ? EACCES : strstr(answer, "busy") ? EAGAIN : ENOENT;
     return fd;
 }
@@ -492,3 +500,5 @@ y2_event y2_wait(y2_program *p, int ms) {
             return (y2_event){.kind = Y2_REDRAW};
     }
 }
+void y2i_phone_address(const char *address) { (void)address; }
+void y2i_nearby(struct sockaddr_in *to) { (void)to; }

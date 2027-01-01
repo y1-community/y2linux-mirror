@@ -20,7 +20,24 @@ Reborn, the library reflects those changes. Uninstalling the app leaves the musi
 Keep a sync app open until the transfer finishes. The screen can turn off, but music playback stops.
 **Exit the app before removing the SD card.** The project hasn’t tested removing it during a sync.
 
-Beta 10.1 includes [Music Sync](developer/SYNC-APPS.md) as an SDK example. There’s no sync app in the store yet.
+**Seeing what you played (Beta 10.4.10 and later)** is a separate permission. Such an app can read a list of your songs, when you played each
+one, and whether you finished it. It can't change that list, doesn't see your favorites, playlists or wishlist, and isn't allowed to use
+the internet. **Settings → Music & Storage → Listening History** turns the recording off or clears it.
+
+### Media Sync
+
+Media Sync is in the store, under Music & Sync. It brings music from your own servers: Jellyfin, Navidrome and others that speak Subsonic.
+
+1. Turn on Wi-Fi, open Media Sync and choose **Add server**.
+2. **Jellyfin:** choose your server. The player shows a code; enter it in Jellyfin under **Quick Connect**.
+   **Navidrome, Subsonic:** scan the QR code with your phone, in the same Wi-Fi, and enter the address, user and password there.
+   The page isn't encrypted, so use it in your own Wi-Fi only. You can also write with the wheel.
+3. Choose playlists, favorites, artists or albums, then **Sync all**.
+
+**Audio format** keeps the songs as they are or has the server make smaller MP3s. Removing a server asks whether its music stays.
+Videos can't be synced yet. Large libraries, a full SD card and battery use haven't been tested.
+
+Developers find a smaller example in [Music Sync](developer/SYNC-APPS.md).
 
 A few programs need **full access**, mostly start screens. They are never in the store, and the player asks you first.
 Those can change everything: install them only from people you trust.
@@ -30,7 +47,8 @@ Those can change everything: install them only from people you trust.
 You start with Reborn alone. What is in the store appears here and
 on [the website](https://schulzcode.github.io/Y2Reborn/apps/).
 
-Hold **Back** on Home, then **Get Apps**, with Wi-Fi on. Choose one, read what it may use, **Install**. The store's apps are built from
+Hold **Back** on Home, then **Get Apps**, with Wi-Fi on. Turn back to the category to
+see only games, for example, or one further to the search. An app's page shows its screens; read what it may use, then **Install**. The store's apps are built from
 their source code and looked at by a person before they are in it. If one turns out to be bad it is taken back: the player
 says why and doesn't open it any more.
 

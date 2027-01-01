@@ -124,6 +124,40 @@ typedef struct { char name[256]; bool folder; } y2_entry;
 /* What a folder holds, sorted, folders first: the number of entries, and the entries to free(); or -1. */
 int y2_list(y2_program *, const char *name, y2_entry **entries);
 
+/* ---- What was played: permission "listening" (manifest: "api": 5; not together with "network") ---- */
+
+/* Reborn writes down what plays, skipped songs too. An app reads a copy from the moment it was opened: music stops
+ * while it is open, so nothing is missing. */
+typedef struct {
+    const char *artist, *title, *album, *album_artist, *genre;   /* "" when not known; several artists or genres: "A;B" */
+    const char *path;                /* "sd/Artist/01 Song.flac" for y2_open_file(), or "" when it isn't on the player now */
+    int year, seconds;               /* 0: not known */
+} y2_song;
+typedef enum {
+    Y2_STOPPED,                      /* paused and left there, or switched off: says nothing about the song */
+    Y2_FINISHED,
+    Y2_SKIPPED                       /* another song was wanted */
+} y2_play_end;
+typedef struct {
+    int song;                        /* in `songs` */
+    int64_t at;                      /* when it began, seconds since 1970, UTC; 0: the player didn't know the time */
+    int zone;                        /* local time was this many seconds ahead of UTC */
+    int heard;                       /* seconds that were really heard: less than the song's, or more when a part was repeated */
+    y2_play_end end;
+} y2_played;
+typedef struct {
+    const y2_song *songs;            /* those on the player, and those played before that are gone */
+    int song_count;
+    const y2_played *plays;          /* oldest first; those with no time come before the others */
+    int play_count;
+    int zone;                        /* local time now, seconds ahead of UTC */
+    bool recording;                  /* the owner has Learn from What I Play on */
+} y2_listening;
+/* Everything in one piece, for y2_listening_free(). A new player has songs and no plays: that is no error. NULL with errno
+ * set: ENOENT there is no history to read, EBADMSG it is damaged. Show y2_working() first: a large one takes a moment. */
+y2_listening *y2_listening_read(y2_program *);
+void y2_listening_free(y2_listening *);
+
 /* ---- Adding music: permission "music" (manifest: "api": 3) ----------------------------------- */
 
 /* An app has one folder of its own on each storage, "App Music/<id>", and can write, list and remove music there and
@@ -150,6 +184,16 @@ char *y2_music_name(const char *text);
  * An answer that is a text or JSON where music was asked for is the server's error message: -1 with errno EBADMSG. */
 int y2_music_load(y2_program *, const char *url, const char *const *headers, const char *path,
                   bool (*go_on)(void *with, int64_t have, int64_t all), void *with);
+
+/* The same, looked at before it is kept. A server that converts a song doesn't know its size, and when its converter stops
+ * early the load still ends like a good one. So count what comes, and say at the end whether it was all. */
+typedef struct {
+    bool (*go_on)(void *with, int64_t have, int64_t all);       /* as above, or NULL */
+    void (*look)(void *with, const char *data, size_t size);    /* each piece as it comes, or NULL */
+    bool (*whole)(void *with);       /* false: keep nothing, -1 with errno EBADMSG; or NULL */
+    void *with;
+} y2_music_check;
+int y2_music_load_checked(y2_program *, const char *url, const char *const *headers, const char *path, const y2_music_check *);
 
 /* The same by hand, for what doesn't come from the web. `size` is its size, or -1. One file at a time. */
 typedef struct y2_music y2_music;
@@ -217,6 +261,12 @@ typedef struct {
 int y2_request(y2_program *, const char *url, const y2_ask *, char **body, size_t *size);
 /* Text for a part of an address ("a b" becomes "a%20b"), to free(). */
 char *y2_url_text(const char *text);
+
+/* Ask the whole home network at once who is there, as some servers allow: send `question` to every device's UDP `port`, and
+ * hand over each answer that comes within `ms`, with the sender's address ("192.168.1.20"). False ends it early. How many
+ * answers came, or -1 with errno set. */
+int y2_ask_nearby(y2_program *, int port, const char *question, int ms,
+                  bool (*take)(void *with, const char *from, const char *answer), void *with);
 
 /* ---- The motor: permission "vibration" ----------------------------------------------------- */
 

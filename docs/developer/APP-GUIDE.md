@@ -104,11 +104,12 @@ a second, and a fast turn has short gaps: ask for careful turning, not for speed
 
 | | |
 |---|---|
-| `y2_menu` | A list to choose from |
+| `y2_menu` | A list to choose from; Previous and Next go a page at a time |
 | `y2_message` | A text to read, scrolled by the wheel |
 | `y2_confirm` | A question with Cancel |
 | `y2_enter_text` | Writing with the wheel |
 | `y2_choose_storage` | Internal Storage or the SD card, with the free space of each |
+| `y2_phone_form` (`y2phone.h`) | A form on the owner's phone: the player shows a QR code. For addresses and passwords |
 | `y2_working` | "Loading …", with or without a bar |
 
 They answer `Y2_WENT_BACK` for Back and `Y2_MUST_END` when the app has to end. Colours: `y2_style`.
@@ -124,7 +125,8 @@ installing, so ask for what you use and nothing else.
 | `network` | The internet, while Wi-Fi is on | `y2_fetch`, `y2_request`, or sockets of your own |
 | `files` | **Reading** Internal Storage and the SD card | `y2_open_file`, `y2_list` |
 | `vibration` | The motor | `y2_vibrate` |
-| `music` (`"api": 3`) | Adding, listing and removing music in **its own folder**, on Internal Storage and the SD card | `y2_music_load`, `y2_music_add`, `y2_music_list`, `y2_music_remove` |
+| `music` (`"api": 3`) | Adding, listing and removing music in **its own folder**, on Internal Storage and the SD card | `y2_music_load`, `y2_music_load_checked`, `y2_music_add`, `y2_music_list`, `y2_music_remove` |
+| `listening` (`"api": 5`) | **Reading** which songs there are and what was played. Not together with `network` | `y2_listening_read` |
 
 The app's own files need none: `y2_save` and `y2_load`. They stay when the app is updated and go when it is removed.
 
@@ -170,9 +172,27 @@ try again. Never put a secret key in an app; everyone can read it there.
 &body, &size)`. It never goes on to another address by itself, so what the owner wrote stays with the server you named.
 `y2_url_text` makes a search word fit into an address. `y2json.h` reads the JSON most servers answer with.
 
+**The phone.** `y2_phone_form` opens a small page on the owner's phone, over the same Wi-Fi, for as long as the QR code is on the
+screen. It answers `Y2_WRITE_HERE` when the owner would rather use the wheel, and `Y2_NO_WIFI`: use `y2_enter_text` then. The
+page is `http` and says so.
+
+**The home network.** `y2_ask_nearby` asks all devices at once and hands over each answer, for servers that can be found this way.
+In the simulator's scripts it asks nobody; `Y2_SIM_NEARBY` names a port of your PC to ask instead.
+
 **Adding music.** `y2_music_load(p, url, NULL, "sd/Artist/Album/01 Song.flac", go_on, NULL)` loads a file of any size into
 the app's folder `App Music/<id>`. It is there whole or not at all, and Reborn finds it when the app is left. An app that
 syncs with a server is explained in [Sync apps](SYNC-APPS.md), with an example that works.
+
+**What was played.** `y2_listening_read(p)` gives all songs with their tags and every play: when, how many seconds were heard, and
+whether the song was finished or skipped. You read no tags and no `.scrobbler.log`. Show `y2_working` before it and read it once: it
+can't change while your app is open.
+
+- **Local time** is `at + zone`; each play has its own, so a journey stays right. `at` is 0 when the player didn't know the time.
+- **No plays is normal:** the player is new, or `recording` is false (Settings > Music & Storage > Listening History). Say which.
+- The history stays on the player, so an app with `listening` can't have `network`. Covers need `files`.
+- A song that is gone keeps its plays and has an empty `path`. `artist` may be several, `"A;B"`.
+
+[A recipe](APP-RECIPES.md#what-was-played-most) counts plays in a span of time.
 
 ## 6. manifest.json
 
@@ -190,7 +210,7 @@ syncs with a server is explained in [Sync apps](SYNC-APPS.md), with an example t
 }
 ```
 
-`api` is the interface the app needs: 2, or 3 for the permission `music`. An older player then says that it needs a newer
+`api` is the interface the app needs: 2, or 3 for the permission `music`, 4 for `"buttons": "game"`, 5 for `listening`. An older player then says that it needs a newer
 Y2Linux.
 
 Keep `id` for good: it is the app's folder and its saved files. `version` is any short text. Pictures and other data go
@@ -223,6 +243,9 @@ If it ends by itself, the last lines it wrote to `stderr` are on the player in
 
 `y2app sim reader --files FOLDER` uses `FOLDER/internal` and `FOLDER/sd` as the storages. For an app with `music` they are in
 `build/sim/files` unless you say otherwise, and `--card full`, `missing` or `damaged` shows how it does without a good card.
+
+An app with `listening` gets a made-up history, the same each time and ending yesterday. Try `--listening empty` (a new player) and
+`--listening none` as well, or give it a file in [the player's format](PROGRAMS.md#what-was-played).
 
 ## 9. Pictures without a window
 
